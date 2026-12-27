@@ -696,7 +696,7 @@ ul { list-style: none; }
   background-color: var(--surface);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   box-shadow: 0 -2px 14px hsla(154, 24%, 10%, 0.06);
 }
 
@@ -706,10 +706,147 @@ ul { list-style: none; }
   align-items: center;
   justify-content: center;
   gap: 0.22rem;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 500;
   color: var(--ink-muted);
   position: relative;
+}
+
+/* Farmer Contact Directory */
+.privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--coir-soft);
+  border: 1px solid hsla(24, 58%, 44%, 0.22);
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  color: hsl(24, 54%, 26%);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.stat-mini {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.55rem;
+  text-align: center;
+}
+
+.stat-mini strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  color: var(--brand-dark);
+}
+
+.stat-mini span {
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+}
+
+.toolbar-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.farmer-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.farmer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.farmer-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.farmer-sub {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.role-badge {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--brand-soft);
+  color: var(--brand-dark);
+  white-space: nowrap;
+}
+
+.role-badge.dealer {
+  background-color: var(--coir-soft);
+  color: hsl(24, 58%, 32%);
+}
+
+.farmer-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.meta-tag {
+  font-size: 0.72rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+
+.farmer-phone {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.farmer-notes {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  border-top: 1px dashed var(--border);
+  padding-top: 0.4rem;
+}
+
+.farmer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.2rem;
+}
+
+.farmer-actions .btn-sm {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 0.6rem;
+  font-size: 0.76rem;
 }
 
 .tab-btn svg {

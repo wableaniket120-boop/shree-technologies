@@ -136,7 +136,51 @@
         <div id="orders-container" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
       </section>
 
-      <!-- TAB 4: Contact & Install -->
+      <!-- TAB 4: Farmer & Buyer Contact Directory -->
+      <section class="view-panel" id="view-farmers" aria-label="Farmer contact directory">
+        <div class="card-title-row" style="padding: 0 0.15rem;">
+          <h2 style="font-size:1.1rem; font-weight:700;">Farmer &amp; Nursery Contacts</h2>
+          <p style="font-size:0.82rem; color:var(--ink-2);">Organize farmer, nursery, and dealer contacts with 1-tap Call &amp; WhatsApp.</p>
+        </div>
+
+        <div class="privacy-note">
+          <span>&#128274;</span>
+          <span>Stored <strong>privately on this device only</strong> — never uploaded publicly. Use Export CSV to back up.</span>
+        </div>
+
+        <div class="stats-row" id="farmer-stats">
+          <div class="stat-mini"><strong id="stat-total">0</strong><span>Total Contacts</span></div>
+          <div class="stat-mini"><strong id="stat-farmers">0</strong><span>Farmers / Nurseries</span></div>
+          <div class="stat-mini"><strong id="stat-villages">0</strong><span>Villages / Cities</span></div>
+        </div>
+
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-primary btn-sm" id="add-farmer-btn" style="flex:1;">+ Add Farmer</button>
+          <button type="button" class="btn btn-outline btn-sm" id="export-farmers-btn">Export CSV</button>
+          <label for="import-farmers-input" class="btn btn-outline btn-sm" style="cursor:pointer;">Import CSV</label>
+          <input type="file" id="import-farmers-input" accept=".csv,text/csv" hidden />
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input type="search" id="farmer-search-input" class="search-input" placeholder="Search name, phone, village, crop..." />
+        </div>
+
+        <div class="chip-strip" role="tablist" aria-label="Filter contacts by type">
+          <button type="button" class="filter-chip farmer-role-chip active" data-role="all" id="role-all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-chip farmer-role-chip" data-role="Farmer" id="role-farmer" role="tab" aria-selected="false">Farmer</button>
+          <button type="button" class="filter-chip farmer-role-chip" data-role="Nursery" id="role-nursery" role="tab" aria-selected="false">Nursery</button>
+          <button type="button" class="filter-chip farmer-role-chip" data-role="Dealer" id="role-dealer" role="tab" aria-selected="false">Dealer</button>
+          <button type="button" class="filter-chip farmer-role-chip" data-role="Polyhouse" id="role-polyhouse" role="tab" aria-selected="false">Polyhouse</button>
+        </div>
+
+        <div id="farmers-list" style="display:flex; flex-direction:column; gap:0.7rem;"></div>
+      </section>
+
+      <!-- TAB 5: Contact & Install -->
       <section class="view-panel" id="view-contact" aria-label="Contact and install app">
         <div class="action-grid">
           <a href="https://wa.me/917976200917?text=Hello%20Shree%20Technologies%2C%20please%20share%20today%27s%20wholesale%20rate%20list." target="_blank" rel="noopener noreferrer" class="action-tile primary" id="contact-wa-tile">
@@ -205,6 +249,15 @@
         </svg>
         <span>Planner</span>
       </button>
+      <button type="button" class="tab-btn" data-tab="farmers" id="tab-farmers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>Farmers</span>
+      </button>
       <button type="button" class="tab-btn" data-tab="orders" id="tab-orders">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
@@ -268,6 +321,84 @@
           <button type="button" class="btn btn-outline btn-sm" id="checkout-copy-btn">Copy Summary</button>
           <button type="button" class="btn btn-outline btn-sm" id="checkout-clear-btn">Clear List</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Up Add / Edit Farmer Sheet -->
+  <div class="sheet-overlay" id="farmer-sheet" role="dialog" aria-modal="true" aria-labelledby="farmer-sheet-title" aria-hidden="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="farmer-sheet-title">Add Farmer / Contact</h3>
+        <button type="button" class="sheet-close" id="close-farmer-sheet-btn" aria-label="Close farmer form">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="farmer-form" class="sheet-body" novalidate>
+        <input type="hidden" id="f-id" />
+        <div class="field">
+          <label for="f-name">Full Name *</label>
+          <input id="f-name" class="input" type="text" placeholder="e.g., Ramesh Pawar" required />
+        </div>
+        <div class="form-2col">
+          <div class="field">
+            <label for="f-phone">Phone / WhatsApp *</label>
+            <input id="f-phone" class="input" type="tel" placeholder="+91 98XXXXXXXX" required />
+          </div>
+          <div class="field">
+            <label for="f-role">Category</label>
+            <select id="f-role" class="select">
+              <option value="Farmer">Farmer</option>
+              <option value="Nursery">Nursery</option>
+              <option value="Dealer">Dealer</option>
+              <option value="Polyhouse">Polyhouse</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-village">Village / Taluka / City *</label>
+          <input id="f-village" class="input" type="text" placeholder="e.g., Baramati, Pune" required />
+        </div>
+        <div class="form-2col">
+          <div class="field">
+            <label for="f-crop">Primary Crop</label>
+            <select id="f-crop" class="select">
+              <option value="Sugarcane">Sugarcane</option>
+              <option value="Tomato">Tomato</option>
+              <option value="Chilli">Chilli</option>
+              <option value="Capsicum">Capsicum</option>
+              <option value="Papaya">Papaya</option>
+              <option value="Watermelon">Watermelon</option>
+              <option value="Cucumber">Cucumber</option>
+              <option value="Cabbage / Cauliflower">Cabbage / Cauliflower</option>
+              <option value="Mixed / Other">Mixed / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-tray">Preferred Tray</label>
+            <select id="f-tray" class="select">
+              <option value="104-Cavity">104-Cavity</option>
+              <option value="70-Cavity Sugarcane">70-Cavity Sugarcane</option>
+              <option value="70-Cavity Round">70-Cavity Round</option>
+              <option value="60-Cavity Square">60-Cavity Square</option>
+              <option value="Loose Cocopeat Only">Loose Cocopeat Only</option>
+              <option value="Mixed">Mixed</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-notes">Notes (Bags, Last Order, Transport)</label>
+          <textarea id="f-notes" class="textarea" placeholder="e.g., Usually orders 500 trays + 10 bags of 50 kg loose cocopeat"></textarea>
+        </div>
+        <span class="field-err" id="farmer-form-err" aria-live="polite"></span>
+      </form>
+
+      <div class="sheet-footer">
+        <button type="submit" form="farmer-form" class="btn btn-primary btn-full" id="save-farmer-btn">Save Contact</button>
       </div>
     </div>
   </div>

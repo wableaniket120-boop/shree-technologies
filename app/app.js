@@ -619,6 +619,310 @@
   }
 
   /* ------------------------------------------------------------------------
+     Farmer & Nursery Contact Directory (Private Local Storage + CSV Backup)
+     ------------------------------------------------------------------------ */
+  const STORAGE_FARMERS = "shree_app_farmers_v1";
+  let farmers = loadJSON(STORAGE_FARMERS, []);
+  let farmerRoleFilter = "all";
+  let farmerSearch = "";
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function normalizePhoneForWa(raw) {
+    const digits = String(raw || "").replace(/\D/g, "");
+    if (digits.length === 10) return "91" + digits;
+    return digits;
+  }
+
+  function renderFarmers() {
+    const listEl = document.getElementById("farmers-list");
+    if (!listEl) return;
+
+    const totalEl = document.getElementById("stat-total");
+    const farmEl = document.getElementById("stat-farmers");
+    const vilEl = document.getElementById("stat-villages");
+    if (totalEl) totalEl.textContent = String(farmers.length);
+    if (farmEl) farmEl.textContent = String(farmers.filter((f) => f.role === "Farmer" || f.role === "Nursery" || f.role === "Polyhouse").length);
+    if (vilEl) {
+      const uniqueVillages = new Set(farmers.map((f) => (f.village || "").trim().toLowerCase()).filter(Boolean));
+      vilEl.textContent = String(uniqueVillages.size);
+    }
+
+    const q = farmerSearch.trim().toLowerCase();
+    const filtered = farmers.filter((f) => {
+      const roleOk = farmerRoleFilter === "all" || f.role === farmerRoleFilter;
+      const hay = `${f.name} ${f.phone} ${f.village} ${f.crop} ${f.tray} ${f.role} ${f.notes || ""}`.toLowerCase();
+      return roleOk && (!q || hay.includes(q));
+    });
+
+    if (!filtered.length) {
+      if (!farmers.length) {
+        listEl.innerHTML = `<div class="empty-state">No farmer contacts saved yet.<br />Tap <strong>+ Add Farmer</strong> to start your private directory, or use <strong>Import CSV</strong> to load an existing Excel/Google Sheet list.</div>`;
+      } else {
+        listEl.innerHTML = `<div class="empty-state">No contacts match your search or category filter.</div>`;
+      }
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((f) => {
+        const waDigits = normalizePhoneForWa(f.phone);
+        const waText = encodeURIComponent(`Hello ${f.name}, greetings from Shree Technologies, Baramati. We are available for seedling trays & Prakruthi loose cocopeat orders.`);
+        const telHref = `tel:${esc(f.phone.replace(/[^\d+]/g, ""))}`;
+        const badgeCls = f.role === "Dealer" ? "role-badge dealer" : "role-badge";
+        return `
+        <article class="farmer-card">
+          <div class="farmer-top">
+            <div>
+              <div class="farmer-name">${esc(f.name)}</div>
+              <div class="farmer-sub">${esc(f.village)}</div>
+            </div>
+            <span class="${badgeCls}">${esc(f.role)}</span>
+          </div>
+          <div class="farmer-phone">${esc(f.phone)}</div>
+          <div class="farmer-meta-tags">
+            ${f.crop ? `<span class="meta-tag">${esc(f.crop)}</span>` : ""}
+            ${f.tray ? `<span class="meta-tag">${esc(f.tray)}</span>` : ""}
+          </div>
+          ${f.notes ? `<div class="farmer-notes">${esc(f.notes)}</div>` : ""}
+          <div class="farmer-actions">
+            <a href="${telHref}" class="btn btn-outline btn-sm">Call</a>
+            ${waDigits ? `<a href="https://wa.me/${waDigits}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>` : ""}
+            <button type="button" class="btn btn-outline btn-sm" data-f-edit="${esc(f.id)}">Edit</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:var(--error);" data-f-del="${esc(f.id)}">Delete</button>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    listEl.querySelectorAll("[data-f-edit]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const item = farmers.find((x) => x.id === btn.dataset.fEdit);
+        if (item) openFarmerSheet(item);
+      })
+    );
+
+    listEl.querySelectorAll("[data-f-del]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        farmers = farmers.filter((x) => x.id !== btn.dataset.fDel);
+        saveJSON(STORAGE_FARMERS, farmers);
+        renderFarmers();
+        showToast("Contact removed");
+      })
+    );
+  }
+
+  const farmerSheet = document.getElementById("farmer-sheet");
+  const farmerForm = document.getElementById("farmer-form");
+  const farmerFormErr = document.getElementById("farmer-form-err");
+  const addFarmerBtn = document.getElementById("add-farmer-btn");
+  const closeFarmerSheetBtn = document.getElementById("close-farmer-sheet-btn");
+
+  function openFarmerSheet(item) {
+    if (!farmerSheet || !farmerForm) return;
+    farmerFormErr.textContent = "";
+    document.getElementById("farmer-sheet-title").textContent = item ? "Edit Farmer / Contact" : "Add Farmer / Contact";
+    document.getElementById("f-id").value = item ? item.id : "";
+    document.getElementById("f-name").value = item ? item.name : "";
+    document.getElementById("f-phone").value = item ? item.phone : "";
+    document.getElementById("f-role").value = item ? item.role : "Farmer";
+    document.getElementById("f-village").value = item ? item.village : "";
+    document.getElementById("f-crop").value = item ? item.crop : "Sugarcane";
+    document.getElementById("f-tray").value = item ? item.tray : "104-Cavity";
+    document.getElementById("f-notes").value = item ? (item.notes || "") : "";
+
+    farmerSheet.classList.add("open");
+    farmerSheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 180);
+  }
+
+  function closeFarmerSheet() {
+    if (!farmerSheet) return;
+    farmerSheet.classList.remove("open");
+    farmerSheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  if (addFarmerBtn) addFarmerBtn.addEventListener("click", () => openFarmerSheet(null));
+  if (closeFarmerSheetBtn) closeFarmerSheetBtn.addEventListener("click", closeFarmerSheet);
+  if (farmerSheet) {
+    farmerSheet.addEventListener("click", (e) => {
+      if (e.target === farmerSheet) closeFarmerSheet();
+    });
+  }
+
+  if (farmerForm) {
+    farmerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("f-id").value.trim();
+      const name = document.getElementById("f-name").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      const village = document.getElementById("f-village").value.trim();
+      const role = document.getElementById("f-role").value;
+      const crop = document.getElementById("f-crop").value;
+      const tray = document.getElementById("f-tray").value;
+      const notes = document.getElementById("f-notes").value.trim();
+
+      if (name.length < 2) {
+        farmerFormErr.textContent = "Please enter the farmer or contact name.";
+        return;
+      }
+      if (phone.replace(/\D/g, "").length < 8) {
+        farmerFormErr.textContent = "Please enter a valid phone or WhatsApp number.";
+        return;
+      }
+      if (village.length < 2) {
+        farmerFormErr.textContent = "Please enter village, taluka, or city.";
+        return;
+      }
+      farmerFormErr.textContent = "";
+
+      if (id) {
+        const idx = farmers.findIndex((f) => f.id === id);
+        if (idx >= 0) {
+          farmers[idx] = { id, name, phone, village, role, crop, tray, notes };
+        }
+        showToast("Contact updated");
+      } else {
+        farmers.unshift({
+          id: "F-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          name,
+          phone,
+          village,
+          role,
+          crop,
+          tray,
+          notes
+        });
+        showToast("Contact saved privately on device");
+      }
+
+      saveJSON(STORAGE_FARMERS, farmers);
+      closeFarmerSheet();
+      renderFarmers();
+    });
+  }
+
+  const farmerSearchEl = document.getElementById("farmer-search-input");
+  if (farmerSearchEl) {
+    farmerSearchEl.addEventListener("input", () => {
+      farmerSearch = farmerSearchEl.value;
+      renderFarmers();
+    });
+  }
+
+  document.querySelectorAll(".farmer-role-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      farmerRoleFilter = chip.dataset.role;
+      document.querySelectorAll(".farmer-role-chip").forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-selected", String(active));
+      });
+      renderFarmers();
+    });
+  });
+
+  function csvCell(val) {
+    const s = String(val == null ? "" : val).replace(/"/g, '""');
+    return `"${s}"`;
+  }
+
+  const exportBtn = document.getElementById("export-farmers-btn");
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const headers = ["Name", "Phone / WhatsApp", "Village / City", "Category", "Crop", "Preferred Tray", "Notes"];
+      const rows = farmers.map((f) =>
+        [f.name, f.phone, f.village, f.role, f.crop, f.tray, f.notes].map(csvCell).join(",")
+      );
+      const csv = "\uFEFF" + [headers.map(csvCell).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "shree-technologies-farmers.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(farmers.length ? `Exported ${farmers.length} contacts to CSV` : "Downloaded blank CSV template");
+    });
+  }
+
+  function parseCSVLine(line) {
+    const out = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === "," && !inQuotes) {
+        out.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+
+  const importInput = document.getElementById("import-farmers-input");
+  if (importInput) {
+    importInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || "").replace(/^\uFEFF/, "");
+        const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        if (lines.length < 2) {
+          showToast("CSV has no contact rows");
+          return;
+        }
+        let added = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCSVLine(lines[i]);
+          const name = (cols[0] || "").trim();
+          const phone = (cols[1] || "").trim();
+          const village = (cols[2] || "").trim();
+          if (!name || !phone) continue;
+          farmers.push({
+            id: "F-" + Date.now() + "-" + i,
+            name,
+            phone,
+            village: village || "—",
+            role: (cols[3] || "Farmer").trim() || "Farmer",
+            crop: (cols[4] || "").trim(),
+            tray: (cols[5] || "").trim(),
+            notes: (cols[6] || "").trim()
+          });
+          added++;
+        }
+        saveJSON(STORAGE_FARMERS, farmers);
+        renderFarmers();
+        showToast(added ? `Imported ${added} contacts` : "No valid contacts found");
+        importInput.value = "";
+      };
+      reader.readAsText(file, "utf-8");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Service Worker Registration (Offline Mode)
      ------------------------------------------------------------------------ */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
@@ -631,4 +935,5 @@
   updateBadge();
   renderCatalog();
   renderOrders();
+  renderFarmers();
 })();
