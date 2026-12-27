@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shree Technologies — Wholesale Order App</title>
+  <meta name="description" content="Installable wholesale order app for Shree Technologies (Baramati). Order seedling trays and Prakruthi loose cocopeat directly on WhatsApp." />
+  <meta name="theme-color" content="#1B5E3C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shree Tech" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top App Header -->
+    <header class="app-header">
+      <div class="app-brand">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="7" fill="#1B5E3C" stroke="#3E8A60" stroke-width="1.5" />
+          <path d="M18 25V16" stroke="#F8F5EE" stroke-width="2" stroke-linecap="round" />
+          <path d="M18 18C18 13.5 14 10.5 9.5 11C9.5 15.5 12.8 18.8 18 18Z" fill="#F8F5EE" />
+          <path d="M18 16C18 12 21.8 9.2 26.5 9.8C26.3 14.2 23 17 18 16Z" fill="#CF874E" />
+          <rect x="9.5" y="25" width="17" height="2.6" rx="1" fill="#CF874E" />
+        </svg>
+        <div class="app-brand-text">
+          <span class="app-brand-name">Shree Technologies</span>
+          <span class="app-brand-sub">Baramati · Wholesale Order App</span>
+        </div>
+      </div>
+
+      <button type="button" class="header-cart-btn" id="open-cart-btn" aria-label="Open order list">
+        <span>Order</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </header>
+
+    <!-- Main Tab Views -->
+    <main class="app-main">
+      <!-- TAB 1: Catalog -->
+      <section class="view-panel active" id="view-catalog" aria-label="Product catalog">
+        <div class="install-banner" id="install-banner">
+          <div class="install-banner-copy">
+            <strong>Install Free App</strong>
+            <span>Add to home screen for offline orders</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="install-app-btn">Install</button>
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Search 104 tray, sugarcane, loose cocopeat..." />
+        </div>
+
+        <div class="chip-strip" role="tablist" aria-label="Product categories">
+          <button type="button" class="filter-chip active" data-cat="all" id="app-cat-all" role="tab" aria-selected="true">All (6)</button>
+          <button type="button" class="filter-chip" data-cat="trays" id="app-cat-trays" role="tab" aria-selected="false">Seedling Trays</button>
+          <button type="button" class="filter-chip" data-cat="cocopeat" id="app-cat-cocopeat" role="tab" aria-selected="false">Loose Cocopeat</button>
+        </div>
+
+        <div class="status-note">
+          <span>Tap <strong>+ Add</strong> to build your wholesale order</span>
+          <span class="pill">No Bricks · Loose Only</span>
+        </div>
+
+        <div class="product-list" id="product-list"></div>
+      </section>
+
+      <!-- TAB 2: Smart Crop & Cocopeat Planner -->
+      <section class="view-panel" id="view-planner" aria-label="Nursery quantity planner">
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Smart Nursery Planner</h2>
+            <p>Enter how many seedlings you need — get matched trays and loose Prakruthi cocopeat bags automatically.</p>
+          </div>
+
+          <div class="field">
+            <label for="calc-crop">Crop / Nursery Type</label>
+            <select id="calc-crop" class="select">
+              <option value="tomato">Tomato / Chilli / Capsicum (104-Cavity)</option>
+              <option value="sugarcane">Sugarcane Single-Bud (70-Cavity Cane)</option>
+              <option value="cucumber">Cucumber / Gourds / Marigold (70-Cavity)</option>
+              <option value="papaya">Papaya / Watermelon / Melon (60-Square)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="calc-plants">
+              Seedlings / Plants Needed
+              <strong id="calc-plants-out">50,000</strong>
+            </label>
+            <input type="range" id="calc-plants" class="range-slider" min="5000" max="200000" step="5000" value="50000" />
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-box">
+              <span class="calc-val" id="res-trays">481</span>
+              <span class="calc-lbl" id="res-tray-lbl">104-Cavity Trays</span>
+            </div>
+            <div class="calc-box">
+              <span class="calc-val" id="res-bundles">5</span>
+              <span class="calc-lbl">Approx. Bundles</span>
+            </div>
+            <div class="calc-box highlight">
+              <span class="calc-val" id="res-bags">7 × 50 kg bags</span>
+              <span class="calc-lbl" id="res-bags-lbl">Estimated Prakruthi loose cocopeat (~337 kg)</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="planner-add-btn">
+            Add Trays &amp; Loose Cocopeat to Order
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Why Loose Cocopeat?</h2>
+            <p>Shree Technologies supplies decomposed loose Prakruthi Cocopeat in 25 kg &amp; 50 kg woven PP bags — open and fill trays directly with zero brick soaking labour.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Saved Orders / Reorder -->
+      <section class="view-panel" id="view-orders" aria-label="Saved order history">
+        <div class="card-title-row" style="padding: 0 0.15rem;">
+          <h2 style="font-size:1.1rem; font-weight:700;">Saved Orders</h2>
+          <p style="font-size:0.82rem; color:var(--ink-2);">Stored free on your device for quick 1-tap reordering.</p>
+        </div>
+        <div id="orders-container" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+      </section>
+
+      <!-- TAB 4: Contact & Install -->
+      <section class="view-panel" id="view-contact" aria-label="Contact and install app">
+        <div class="action-grid">
+          <a href="https://wa.me/917976200917?text=Hello%20Shree%20Technologies%2C%20please%20share%20today%27s%20wholesale%20rate%20list." target="_blank" rel="noopener noreferrer" class="action-tile primary" id="contact-wa-tile">
+            <strong>WhatsApp Desk</strong>
+            <span class="sub">+91 79762 00917</span>
+          </a>
+          <a href="tel:+917976200917" class="action-tile" id="contact-call-tile">
+            <strong>Call Direct</strong>
+            <span class="sub">Baramati Factory</span>
+          </a>
+          <a href="https://www.facebook.com/share/1DFnRNi7Tp/" target="_blank" rel="noopener noreferrer" class="action-tile">
+            <strong>Facebook 1</strong>
+            <span class="sub">Open Page &#8599;</span>
+          </a>
+          <a href="https://www.facebook.com/share/1Eogb9AXWE/" target="_blank" rel="noopener noreferrer" class="action-tile">
+            <strong>Facebook 2</strong>
+            <span class="sub">Open Link &#8599;</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Install App on Phone (Free)</h2>
+            <p>Works like a native app with zero Play Store download or fees.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="install-tab-btn">Install on Android / Desktop</button>
+          <ul class="ios-steps">
+            <li><span class="num">01</span><span><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom of the screen.</span></li>
+            <li><span class="num">02</span><span>Scroll down and tap <strong>Add to Home Screen</strong>.</span></li>
+            <li><span class="num">03</span><span>Open <strong>Shree Tech</strong> directly from your home screen anytime — even offline.</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2>More Links</h2>
+            <p>Baramati, Pune District, Maharashtra, India</p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <a href="../" class="btn btn-outline btn-sm">Full Website</a>
+            <button type="button" class="btn btn-coir btn-sm" id="share-app-btn">Share App Link</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom App Navigation Bar -->
+    <nav class="tab-bar" aria-label="App navigation">
+      <button type="button" class="tab-btn active" data-tab="catalog" id="tab-catalog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>Catalog</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="planner" id="tab-planner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <line x1="8" y1="6" x2="16" y2="6" />
+          <line x1="8" y1="11" x2="10" y2="11" />
+          <line x1="14" y1="11" x2="16" y2="11" />
+          <line x1="8" y1="15" x2="10" y2="15" />
+          <line x1="14" y1="15" x2="16" y2="15" />
+        </svg>
+        <span>Planner</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="orders" id="tab-orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <line x1="9" y1="12" x2="15" y2="12" />
+          <line x1="9" y1="16" x2="13" y2="16" />
+        </svg>
+        <span>Orders</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="contact" id="tab-contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Contact</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Slide-Up Order Cart Sheet -->
+  <div class="sheet-overlay" id="cart-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="sheet-title">Wholesale Order List</h3>
+        <button type="button" class="sheet-close" id="close-cart-btn" aria-label="Close order list">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body" id="cart-body">
+        <div id="cart-items-list" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+
+        <div id="buyer-details-form" style="display:flex; flex-direction:column; gap:0.6rem; border-top:1px solid var(--border); padding-top:0.85rem;">
+          <div class="form-2col">
+            <div class="field">
+              <label for="buyer-name">Your Name</label>
+              <input id="buyer-name" class="input" type="text" placeholder="Suresh Patil" />
+            </div>
+            <div class="field">
+              <label for="buyer-city">Delivery City</label>
+              <input id="buyer-city" class="input" type="text" placeholder="Baramati / Pune" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="buyer-business">Nursery / Business (Optional)</label>
+            <input id="buyer-business" class="input" type="text" placeholder="Green Valley Nursery" />
+          </div>
+          <div class="field">
+            <label for="buyer-notes">Delivery Notes (Optional)</label>
+            <textarea id="buyer-notes" class="textarea" placeholder="Preferred transport or dispatch date..."></textarea>
+          </div>
+          <span class="field-err" id="checkout-err" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="sheet-footer" id="cart-footer">
+        <button type="button" class="btn btn-primary btn-full" id="checkout-wa-btn">Send Order on WhatsApp</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+          <button type="button" class="btn btn-outline btn-sm" id="checkout-copy-btn">Copy Summary</button>
+          <button type="button" class="btn btn-outline btn-sm" id="checkout-clear-btn">Clear List</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
