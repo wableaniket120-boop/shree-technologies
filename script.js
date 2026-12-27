@@ -1,144 +1,153 @@
 /* ==========================================================================
-   Shree Technologies — Interactive Controls (100% Free Client-Side JS)
+   Shree Technologies (Baramati) — Seedling Trays & Loose Cocopeat Controls
+   100% Free Client-Side JS · Zero Paid Backends
    ========================================================================== */
 
 (function () {
   "use strict";
 
+  const WHATSAPP_NUMBER = "917976200917";
+
   /* ------------------------------------------------------------------------
-     Product Data Catalogue
+     Real Product Data Catalogue (Matches Uploaded Photos)
      ------------------------------------------------------------------------ */
   const PRODUCTS = {
-    tray98: {
-      eyebrow: "Seedling Trays · SKU ST-PT-98",
-      title: "98-Cavity Nursery Pro-Tray (Heavy Duty)",
-      image: "assets/product-trays.jpg",
-      imageAlt: "Stacked black heavy-duty thermoformed plastic seedling pro-trays",
-      chipValue: "Seedling Trays",
-      packing: "Packing: 100 trays / strapped bundle · MOQ 1,000 trays",
-      metrics: [
-        { value: "98", label: "Uniform square cavities" },
-        { value: "0.8–1.0 mm", label: "Sheet wall thickness" },
-        { value: "540 × 280", label: "Outer dimension (mm)" }
-      ],
-      overview:
-        "Engineered for commercial vegetable nurseries requiring rapid, uniform germination and clean root plug extraction. Suitable for tomato, chilli, brinjal, marigold, and capsicum propagation.",
-      specs: [
-        ["Material", "UV-Stabilized HIPS / Virgin PP"],
-        ["Cell Shape", "Tapered Square with Ribs"],
-        ["Drainage", "Precision Bottom Hole"],
-        ["Colour", "Matte Black"],
-        ["Custom Gauge", "Available on Bulk Runs"]
-      ]
-    },
     tray104: {
       eyebrow: "Seedling Trays · SKU ST-PT-104",
-      title: "104-Cavity High-Density Nursery Tray",
-      image: "assets/hero-nursery.jpg",
-      imageAlt: "Commercial polyhouse rows of black high-density seedling trays",
+      title: "104-Cavity Seedling Agricultural Tray",
+      image: "assets/tray-104.jpg",
+      imageAlt: "104-cavity black seedling agricultural tray",
+      isContain: true,
       chipValue: "Seedling Trays",
-      packing: "Packing: 100 trays / strapped bundle · MOQ 1,000 trays",
+      packing: "Packing: 100 trays / bundle · MOQ 1,000 trays",
       metrics: [
-        { value: "104", label: "High-density cells" },
-        { value: "0.75–0.9 mm", label: "Sheet wall thickness" },
-        { value: "540 × 280", label: "Outer dimension (mm)" }
+        { value: "104", label: "Round cells (13×8)" },
+        { value: "UV HIPS/PP", label: "Nursery-grade sheet" },
+        { value: "Plug-Ready", label: "Smooth root ejection" }
       ],
       overview:
-        "Maximizes greenhouse bench yield per square metre without compromising air movement between young stems. Ideal for cabbage, cauliflower, capsicum, and hybrid vegetable plugs.",
+        "High-density 104-cavity round pro-tray designed for uniform germination and maximum greenhouse bench output. Ideal for tomato, chilli, capsicum, cabbage, cauliflower, and brinjal seedlings.",
       specs: [
+        ["Cavity Layout", "13 × 8 Round Matrix"],
         ["Material", "UV-Stabilized HIPS / PP"],
-        ["Cell Depth", "42 mm (Nominal)"],
-        ["Stacking", "Anti-jam denesting ribs"],
-        ["Seeding", "Manual or vacuum seeder ready"],
-        ["Reusability", "Multi-cycle nursery grade"]
+        ["Drainage", "Bottom Centre Hole"],
+        ["Recommended Media", "Loose Prakruthi Cocopeat"],
+        ["Colour", "Black"]
       ]
     },
-    tray50: {
-      eyebrow: "Seedling Trays · SKU ST-PT-50",
-      title: "50-Cavity Deep Root Seedling Tray",
-      image: "assets/product-plug.jpg",
-      imageAlt: "Healthy vegetable seedling plug with dense white root ball lifted from deep tray cell",
+    tray60: {
+      eyebrow: "Seedling Trays · SKU ST-PT-60SQ",
+      title: "60-Cavity Square Agricultural Tray",
+      image: "assets/tray-60-square.jpg",
+      imageAlt: "60-cavity square agricultural seedling tray with multi-hole drainage base",
+      isContain: true,
       chipValue: "Seedling Trays",
       packing: "Packing: 50–100 trays / bundle · MOQ 500 trays",
       metrics: [
-        { value: "50", label: "Deep root cavities" },
-        { value: "0.8–1.0 mm", label: "Rigid outer rim" },
-        { value: "540 × 280", label: "Outer dimension (mm)" }
+        { value: "60", label: "Square cells (10×6)" },
+        { value: "Multi-Hole", label: "Aeration drainage base" },
+        { value: "Large Plug", label: "Extra media volume" }
       ],
       overview:
-        "Designed for crops needing extra media volume and longer root dwell time before field transplanting — including papaya, watermelon, muskmelon, cucumber, drumstick, and forestry saplings.",
+        "Spacious square cavities with multi-point bottom drainage prevent waterlogging and promote crisp, fibrous white root balls. Ideal for papaya, watermelon, muskmelon, gourd, and larger nursery plants.",
       specs: [
+        ["Cavity Layout", "10 × 6 Square Matrix"],
+        ["Base Design", "Centre + corner drainage holes"],
+        ["Material", "Heavy-Duty UV HIPS / PP"],
+        ["Recommended Media", "Decomposed Loose Cocopeat"],
+        ["Stacking", "Nestable anti-jam rims"]
+      ]
+    },
+    tray70: {
+      eyebrow: "Seedling Trays · SKU ST-PT-70",
+      title: "70-Cavity Agricultural Tray",
+      image: "assets/tray-70.jpg",
+      imageAlt: "70-cavity staggered round agricultural seedling tray",
+      isContain: true,
+      chipValue: "Seedling Trays",
+      packing: "Packing: 50–100 trays / bundle · MOQ 500 trays",
+      metrics: [
+        { value: "70", label: "Staggered round cells" },
+        { value: "Airy Canopy", label: "Honeycomb cell spacing" },
+        { value: "UV HIPS/PP", label: "Reusable nursery grade" }
+      ],
+      overview:
+        "Staggered offset round cavities optimize sunlight exposure and airflow between young leaves, reducing fungal damping-off in cucumber, bitter gourd, ridge gourd, and flowering crops.",
+      specs: [
+        ["Cavity Pattern", "Staggered Honeycomb Round"],
         ["Material", "UV-Stabilized HIPS / PP"],
-        ["Cell Depth", "55–60 mm Deep Well"],
-        ["Cocopeat Need", "Approx. 10 blocks / 100 trays"],
-        ["Root Structure", "Vertical guide ribs"],
-        ["Ideal Buyers", "Grafting & fruit nurseries"]
+        ["Root Volume", "Medium-Large Seedling Plug"],
+        ["Best Crops", "Cucurbits & marigold"],
+        ["Origin", "Baramati, Maharashtra"]
       ]
     },
-    block5kg: {
-      eyebrow: "Cocopeat Blocks · SKU ST-CP-5KG",
-      title: "5 kg Triple-Washed Low-EC Cocopeat Block",
-      image: "assets/product-cocoblock.jpg",
-      imageAlt: "Compressed 5kg natural brown cocopeat blocks next to expanded coir pith",
-      chipValue: "Cocopeat Blocks",
-      packing: "Packing: Loose palletized or shrink-wrapped · MOQ 1 Ton",
+    tray70cane: {
+      eyebrow: "Sugarcane Trays · SKU ST-PT-70SC",
+      title: "70-Cavity Sugarcane Seedling Tray",
+      image: "assets/tray-70-sugarcane.jpg",
+      imageAlt: "70-cavity sugarcane seedling tray with deep vertical round cells",
+      isContain: true,
+      chipValue: "Sugarcane Trays",
+      packing: "Packing: 50–100 trays / bundle · MOQ 500 trays",
       metrics: [
-        { value: "70–75 L", label: "Expanded volume / block" },
-        { value: "< 0.5 mS/cm", label: "Low-EC washed grade" },
-        { value: "5.5–6.5", label: "Balanced pH range" }
+        { value: "70", label: "Deep cone cells" },
+        { value: "Reinforced", label: "Slotted drainage base" },
+        { value: "Single-Bud", label: "Sugarcane sett sizing" }
       ],
       overview:
-        "High-yield compressed coconut coir pith processed through freshwater washing and sieving to keep electrical conductivity low and aeration high. Suitable for seedling pro-trays, potting mixes, and polyhouses.",
+        "Purpose-built deep-cell sugarcane seedling tray widely used across Baramati and Maharashtra cane belts. Holds generous loose cocopeat around single-bud setts for strong tillering and low transplant mortality.",
       specs: [
-        ["Block Weight", "5.0 kg (± 3%)"],
-        ["Block Size", "30 × 30 × 12 cm"],
-        ["Compression", "5:1 Hydraulic Press"],
-        ["Moisture", "< 15% (Sun Dried)"],
-        ["Grade Options", "Low-EC & Buffered"]
+        ["Application", "Single-Bud Sugarcane Setts"],
+        ["Drainage Base", "Slotted Air-Pruning Design"],
+        ["Cell Shape", "Deep Tapered Round Cup"],
+        ["Recommended Media", "Prakruthi Loose Cocopeat"],
+        ["Durability", "Multiple crop cycles"]
       ]
     },
-    briquette650: {
-      eyebrow: "Cocopeat Blocks · SKU ST-CP-650",
-      title: "650 g Retail Cocopeat Briquette",
-      image: "assets/product-briquette.jpg",
-      imageAlt: "Compact 650g rectangular cocopeat briquettes with hydrated coir pith",
-      chipValue: "Cocopeat Blocks",
-      packing: "Packing: Master cartons or strapped pallets · MOQ 1,000 bricks",
+    loosebag: {
+      eyebrow: "Loose Cocopeat · SKU ST-PC-BAG",
+      title: "Prakruthi Loose Cocopeat (25 kg / 50 kg Bags)",
+      image: "assets/product-loose-bag.jpg",
+      imageAlt: "White woven wholesale sacks filled with fluffy dark-brown loose cocopeat",
+      isContain: false,
+      chipValue: "Loose Cocopeat",
+      packing: "Packing: 25 kg & 50 kg woven PP sacks · Bulk & dealer loads",
       metrics: [
-        { value: "8–9 L", label: "Hydrated yield / brick" },
-        { value: "650 g", label: "Uniform brick weight" },
-        { value: "< 0.5 mS/cm", label: "Low-EC washed option" }
+        { value: "25 / 50 kg", label: "Loose woven PP sacks" },
+        { value: "Zero Bricks", label: "Ready to fill directly" },
+        { value: "100% Natural", label: "Washed coir pith" }
       ],
       overview:
-        "Clean, easy-to-stock retail bricks made for agri-input dealers, nursery counters, terrace garden brands, and wholesale distributors. Fast hydration in plain water with low fibre dust.",
+        "We sell genuine loose cocopeat — not compressed bricks or blocks. Screened, soft, and packed in sturdy woven polypropylene sacks so nurseries simply open the bag and fill seedling trays immediately with zero soaking time.",
       specs: [
-        ["Brick Size", "20 × 10 × 5 cm"],
-        ["pH Range", "5.5 – 6.5"],
-        ["Moisture", "10 – 15%"],
-        ["Branding", "Bulk unbranded or custom label"],
-        ["EC Options", "Low-EC / High-EC available"]
+        ["Format", "Loose Screened Coir Pith"],
+        ["Bag Options", "25 kg / 50 kg Woven PP"],
+        ["Moisture Retention", "High & evenly balanced"],
+        ["pH Range", "5.5 – 6.5 (Balanced)"],
+        ["Use", "Pro-trays, potting & polyhouse"]
       ]
     },
-    growbags: {
-      eyebrow: "Grow Bags & Media · SKU ST-GB-SLAB",
-      title: "Buffered Cocopeat Grow Bags & Slab Media",
-      image: "assets/product-growbags.jpg",
-      imageAlt: "Sunlit hydroponic polyhouse with rows of white UV-treated cocopeat grow bags",
-      chipValue: "Grow Bags & Media",
-      packing: "Packing: UV-stabilized co-extruded sleeves · Custom MOQ",
+    decomposed: {
+      eyebrow: "Loose Cocopeat · SKU ST-PC-DEC",
+      title: "Decomposed Loose Cocopeat (Wholesale Bulk)",
+      image: "assets/cocopeat-decomposed.jpg",
+      imageAlt: "Hands lifting rich dark brown decomposed loose cocopeat",
+      isContain: false,
+      chipValue: "Loose Cocopeat",
+      packing: "Packing: Loose bags or bulk trailer/FTL supply from Baramati",
       metrics: [
-        { value: "100 cm", label: "Standard slab length" },
-        { value: "Ca / Mg", label: "Optional buffering" },
-        { value: "UV 24 mo", label: "Exterior poly bag life" }
+        { value: "Decomposed", label: "Aged & root-safe media" },
+        { value: "Fine Mesh", label: "Low dust & low fibre" },
+        { value: "Bulk Supply", label: "LTL & FTL dispatch" }
       ],
       overview:
-        "Ready-to-use polyhouse grow slabs formulated with balanced ratios of washed coir pith and husk chips for optimal air-to-water porosity in hydroponic vegetable and floriculture setups.",
+        "Naturally aged and decomposed loose cocopeat prized by commercial nurseries for healthy white root formation, smooth tray filling, and strong moisture balance without salt burn.",
       specs: [
-        ["Common Ratios", "100% Pith / 70:30 / 60:40 Chips"],
-        ["Drain / Drip Holes", "Pre-punched to order"],
-        ["pH / EC", "5.5–6.5 pH · < 0.5 mS/cm"],
-        ["Sleeve Colour", "White outer / Black inner"],
-        ["Best Crops", "Tomato, bell pepper, strawberry"]
+        ["Brand", "Prakruthi Cocopeat"],
+        ["Condition", "Fully Decomposed & Loose"],
+        ["Form", "Non-compressed (No Bricks)"],
+        ["Ideal For", "Sugarcane & vegetable nurseries"],
+        ["Dispatch", "Baramati, Maharashtra"]
       ]
     }
   };
@@ -148,23 +157,21 @@
      ------------------------------------------------------------------------ */
   const SPEC_SHEETS = {
     trays: {
-      headers: ["Model / Cavity", "Tray Size (mm)", "Thickness", "Primary Crops", "MOQ"],
+      headers: ["Model / Cavity", "Cell Shape", "Material", "Primary Crops", "MOQ"],
       rows: [
-        ["<strong>50 Cavity (Deep)</strong>", "540 × 280", "0.8 – 1.0 mm", "Papaya, watermelon, muskmelon", "500 trays"],
-        ["<strong>70 Cavity</strong>", "540 × 280", "0.8 – 1.0 mm", "Cucumber, bitter gourd, ridge gourd", "500 trays"],
-        ["<strong>98 Cavity (Std)</strong>", "540 × 280", "0.75 – 1.0 mm", "Tomato, chilli, brinjal, marigold", "1,000 trays"],
-        ["<strong>104 Cavity</strong>", "540 × 280", "0.75 – 0.9 mm", "Capsicum, cabbage, cauliflower", "1,000 trays"],
-        ["<strong>128 / 200 Cavity</strong>", "540 × 280", "0.7 – 0.85 mm", "Onion, lettuce, leafy greens", "1,000 trays"]
+        ["<strong>60 Cavity (Square)</strong>", "Square (10×6)", "UV HIPS / PP", "Papaya, watermelon, muskmelon", "500 trays"],
+        ["<strong>70 Cavity (Std)</strong>", "Staggered Round", "UV HIPS / PP", "Cucumber, gourds, marigold", "500 trays"],
+        ["<strong>70 Cavity (Sugarcane)</strong>", "Deep Round Cone", "UV HIPS / PP", "Single-bud sugarcane setts", "500 trays"],
+        ["<strong>104 Cavity</strong>", "Round (13×8)", "UV HIPS / PP", "Tomato, chilli, capsicum, cabbage", "1,000 trays"]
       ]
     },
     cocopeat: {
-      headers: ["Grade / Format", "Weight & Size", "EC Level", "Expansion Yield", "Moisture"],
+      headers: ["Grade / Format", "Packaging", "Texture", "pH / Condition", "Best Use"],
       rows: [
-        ["<strong>5 kg Low-EC Block</strong>", "5.0 kg · 30×30×12 cm", "&lt; 0.5 mS/cm", "70 – 75 L", "&lt; 15%"],
-        ["<strong>5 kg Buffered Block</strong>", "5.0 kg · 30×30×12 cm", "&lt; 0.5 mS/cm", "68 – 72 L", "&lt; 15%"],
-        ["<strong>5 kg Unwashed Block</strong>", "5.0 kg · 30×30×12 cm", "&gt; 1.0 mS/cm", "65 – 70 L", "&lt; 18%"],
-        ["<strong>650 g Briquette</strong>", "650 g · 20×10×5 cm", "&lt; 0.5 mS/cm", "8 – 9 L", "10 – 15%"],
-        ["<strong>Grow Bag Slab</strong>", "Custom blend", "&lt; 0.5 mS/cm", "18 – 24 L slab", "12 – 16%"]
+        ["<strong>Prakruthi 50 kg Bag</strong>", "50 kg Woven PP", "Loose, Screened", "Washed · pH 5.5–6.5", "Commercial nursery tray filling"],
+        ["<strong>Prakruthi 25 kg Bag</strong>", "25 kg Woven PP", "Loose, Soft", "Washed · pH 5.5–6.5", "Retailers & small polyhouses"],
+        ["<strong>Decomposed Loose</strong>", "Bagged / Bulk", "Aged, Fine", "Low-salt, Decomposed", "Sugarcane & vegetable plugs"],
+        ["<strong>Nursery Mix Grade</strong>", "Custom Bagged", "Loose Coir Blend", "Ready to sow", "Potting & seedling beds"]
       ]
     }
   };
@@ -177,49 +184,49 @@
       eyebrow: "Stage 01 · Sourcing",
       title: "Consistent inputs produce consistent germination.",
       description:
-        "For pro-trays, we use UV-stabilized HIPS and polypropylene sheets formulated to resist cracking under direct polyhouse sun and repeated washing cycles. For cocopeat, we source mature coconut husk pith screened to remove dust, excess fibre, and sand before washing.",
+        "For pro-trays, we use UV-stabilized HIPS and polypropylene sheets formulated to resist cracking under polyhouse heat and repeated washing. For Prakruthi Cocopeat, we source mature coconut husk pith free from foreign debris and excess sand.",
       checks: [
         "Sheet gauge & UV additive verification",
-        "Sand & impurity sieving below 2%",
-        "Particle size grading for root aeration"
+        "Sand & fibre impurity screening",
+        "Even particle size for root aeration"
       ],
       standard: "Nursery Grade A"
     },
-    washing: {
-      eyebrow: "Stage 02 · Wash & Buffering",
-      title: "Freshwater washing for safe, low-salt growing media.",
+    decomp: {
+      eyebrow: "Stage 02 · Wash & Decompose",
+      title: "Naturally decomposed & washed for gentle root growth.",
       description:
-        "Raw coir naturally carries sodium and potassium salts that stress tender roots. Our washed grades undergo repeated freshwater rinsing, sun drying on clean concrete yards, and EC/pH lot sampling — with optional calcium-magnesium buffering for hydroponic growers.",
+        "Fresh raw coir contains harsh tannins and salts that inhibit tender sprouts. Our Prakruthi Cocopeat is aged, washed, and decomposed so seedlings establish strong white roots without burning or wilting.",
       checks: [
-        "Multi-stage freshwater leaching cycles",
-        "Batch EC testing (< 0.5 mS/cm low-EC)",
-        "pH balance verification (5.5 – 6.5)"
+        "Freshwater washing to reduce excess salts",
+        "Natural decomposition for dark, rich texture",
+        "Balanced pH for faster germination"
       ],
-      standard: "EC < 0.5 mS/cm"
+      standard: "Root-Safe Loose Media"
     },
-    forming: {
-      eyebrow: "Stage 03 · Forming & Press",
-      title: "Uniform cavities and dense, easy-to-transport blocks.",
+    bagging: {
+      eyebrow: "Stage 03 · Screen & Bagging",
+      title: "Zero bricks — screened fluffy and packed ready to use.",
       description:
-        "Pro-trays are thermoformed on precision moulds so every drainage hole punches cleanly and every stack denests without sticking. Cocopeat is compressed at high hydraulic ratios so 5 kg blocks ship compactly and hydrate evenly when soaked.",
+        "Unlike compressed brick suppliers, Shree Technologies delivers loose cocopeat directly into durable 25 kg and 50 kg woven PP sacks. Open the bag at your nursery table and fill trays right away with zero soaking labour.",
       checks: [
-        "Uniform cavity wall & rim rigidity",
-        "Clean burr-free drainage hole punching",
-        "5:1 hydraulic block compression ratio"
+        "Fine rotary screening for uniform filling",
+        "Consistent loose moisture check",
+        "Stitched 25 kg / 50 kg woven PP bags"
       ],
-      standard: "High-Yield Format"
+      standard: "Ready-to-Fill Bags"
     },
     dispatch: {
       eyebrow: "Stage 04 · QC & Dispatch",
-      title: "Strapped, moisture-checked, and loaded for safe transit.",
+      title: "Strapped bundles and bulk loads straight from Baramati.",
       description:
-        "Before loading, tray bundles are strapped neatly against corner crushing and cocopeat blocks are spot-checked for weight and dryness. Orders ship as part-truckload (LTL) or full-truckload (FTL) consignments across India, including mixed tray-and-cocopeat loads.",
+        "Tray bundles are counted and strapped cleanly against transit cracking, and loose cocopeat bags are weighed prior to loading. Combine tray cavity sizes and cocopeat bags on a single vehicle for efficient freight.",
       checks: [
-        "Bundle count & block weight verification",
-        "Moisture-safe pallet or sack wrapping",
-        "Direct transport & dealer scheduling"
+        "Bundle count & bag weight verification",
+        "Mixed tray + loose cocopeat loading",
+        "Direct FTL / LTL dispatch from Baramati"
       ],
-      standard: "Pan-India Dispatch"
+      standard: "Pan-India Supply"
     }
   };
 
@@ -368,9 +375,10 @@
      Product Specification Modal
      ------------------------------------------------------------------------ */
   const modal = document.getElementById("product-modal");
+  const modalHeroWrap = document.getElementById("modal-hero-wrap");
   const modalCloseBtn = document.getElementById("modal-close-btn");
   const modalCtaBtn = document.getElementById("modal-cta-btn");
-  let activeModalProduct = PRODUCTS.tray98;
+  let activeModalProduct = PRODUCTS.tray104;
   let lastFocus = null;
 
   function openProductModal(id) {
@@ -382,6 +390,12 @@
     const img = document.getElementById("modal-img");
     img.src = data.image;
     img.alt = data.imageAlt;
+
+    if (modalHeroWrap) {
+      modalHeroWrap.style.backgroundColor = data.isContain ? "#FFFFFF" : "var(--bg-subtle)";
+      img.style.objectFit = data.isContain ? "contain" : "cover";
+      img.style.padding = data.isContain ? "0.75rem" : "0";
+    }
 
     document.getElementById("modal-eyebrow").textContent = data.eyebrow;
     document.getElementById("modal-title").textContent = data.title;
@@ -479,34 +493,10 @@
   });
 
   /* ------------------------------------------------------------------------
-     Interactive Bulk Requirement Estimator
+     Interactive Bulk Requirement Estimator (Trays & Loose Cocopeat Bags)
      ------------------------------------------------------------------------ */
   const estConfigs = {
-    tray98: {
-      label: "98-Cavity Pro-Tray",
-      unit: "trays",
-      min: 500,
-      max: 10000,
-      step: 100,
-      defaultVal: 1000,
-      chip: "Seedling Trays",
-      calc(q) {
-        const cavities = q * 98;
-        const bundles = Math.ceil(q / 100);
-        const blocksNeeded = Math.ceil((q * 3.5) / 72);
-        return {
-          primaryVal: cavities.toLocaleString("en-IN"),
-          primaryLbl: "Total seedling cavities",
-          packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
-          packLbl: "Approx. (100 trays / bundle)",
-          secVal: `~${blocksNeeded} blocks (5 kg)`,
-          secLbl: "Estimated cocopeat needed to fill trays",
-          summary: `${q.toLocaleString("en-IN")} × 98-Cavity Pro-Trays (~${bundles} bundles). Please also quote ~${blocksNeeded} × 5 kg washed cocopeat blocks.`
-        };
-      }
-    },
     tray104: {
-      label: "104-Cavity Nursery Tray",
       unit: "trays",
       min: 500,
       max: 10000,
@@ -516,20 +506,63 @@
       calc(q) {
         const cavities = q * 104;
         const bundles = Math.ceil(q / 100);
-        const blocksNeeded = Math.ceil((q * 3.4) / 72);
+        const bags50 = Math.ceil((q * 0.7) / 50);
         return {
           primaryVal: cavities.toLocaleString("en-IN"),
           primaryLbl: "Total seedling cavities",
           packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
           packLbl: "Approx. (100 trays / bundle)",
-          secVal: `~${blocksNeeded} blocks (5 kg)`,
-          secLbl: "Estimated cocopeat needed to fill trays",
-          summary: `${q.toLocaleString("en-IN")} × 104-Cavity Nursery Trays (~${bundles} bundles). Please also quote ~${blocksNeeded} × 5 kg washed cocopeat blocks.`
+          secVal: `~${bags50} bags (50 kg)`,
+          secLbl: "Estimated loose cocopeat needed to fill trays",
+          summary: `${q.toLocaleString("en-IN")} × 104-Cavity Seedling Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
         };
       }
     },
-    tray50: {
-      label: "50-Cavity Deep Root Tray",
+    tray70cane: {
+      unit: "trays",
+      min: 500,
+      max: 10000,
+      step: 100,
+      defaultVal: 1000,
+      chip: "Sugarcane Trays",
+      calc(q) {
+        const cavities = q * 70;
+        const bundles = Math.ceil(q / 50);
+        const bags50 = Math.ceil((q * 1.1) / 50);
+        return {
+          primaryVal: cavities.toLocaleString("en-IN"),
+          primaryLbl: "Total sugarcane sett cavities",
+          packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
+          packLbl: "Approx. (50 trays / bundle)",
+          secVal: `~${bags50} bags (50 kg)`,
+          secLbl: "Estimated loose cocopeat needed to fill trays",
+          summary: `${q.toLocaleString("en-IN")} × 70-Cavity Sugarcane Seedling Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
+        };
+      }
+    },
+    tray70: {
+      unit: "trays",
+      min: 500,
+      max: 10000,
+      step: 100,
+      defaultVal: 500,
+      chip: "Seedling Trays",
+      calc(q) {
+        const cavities = q * 70;
+        const bundles = Math.ceil(q / 50);
+        const bags50 = Math.ceil((q * 0.9) / 50);
+        return {
+          primaryVal: cavities.toLocaleString("en-IN"),
+          primaryLbl: "Total seedling cavities",
+          packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
+          packLbl: "Approx. (50 trays / bundle)",
+          secVal: `~${bags50} bags (50 kg)`,
+          secLbl: "Estimated loose cocopeat needed to fill trays",
+          summary: `${q.toLocaleString("en-IN")} × 70-Cavity Agricultural Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
+        };
+      }
+    },
+    tray60: {
       unit: "trays",
       min: 500,
       max: 8000,
@@ -537,63 +570,61 @@
       defaultVal: 500,
       chip: "Seedling Trays",
       calc(q) {
-        const cavities = q * 50;
+        const cavities = q * 60;
         const bundles = Math.ceil(q / 50);
-        const blocksNeeded = Math.ceil((q * 6.8) / 72);
+        const bags50 = Math.ceil((q * 1.2) / 50);
         return {
           primaryVal: cavities.toLocaleString("en-IN"),
-          primaryLbl: "Deep root seedling cavities",
+          primaryLbl: "Total square cavities",
           packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
           packLbl: "Approx. (50 trays / bundle)",
-          secVal: `~${blocksNeeded} blocks (5 kg)`,
-          secLbl: "Estimated cocopeat needed to fill trays",
-          summary: `${q.toLocaleString("en-IN")} × 50-Cavity Deep Root Trays (~${bundles} bundles). Optional cocopeat: ~${blocksNeeded} × 5 kg blocks.`
+          secVal: `~${bags50} bags (50 kg)`,
+          secLbl: "Estimated loose cocopeat needed to fill trays",
+          summary: `${q.toLocaleString("en-IN")} × 60-Cavity Square Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
         };
       }
     },
-    block5kg: {
-      label: "5 kg Low-EC Cocopeat Block",
-      unit: "blocks",
-      min: 100,
-      max: 5000,
-      step: 50,
-      defaultVal: 200,
-      chip: "Cocopeat Blocks",
+    bag50: {
+      unit: "bags",
+      min: 20,
+      max: 1000,
+      step: 10,
+      defaultVal: 100,
+      chip: "Loose Cocopeat",
       calc(q) {
-        const weightTon = ((q * 5) / 1000).toFixed(2);
-        const litres = q * 72;
-        const traysFill = Math.round(litres / 3.5);
+        const kg = q * 50;
+        const mt = (kg / 1000).toFixed(2);
+        const traysFill = Math.round(kg / 0.7);
         return {
-          primaryVal: `${litres.toLocaleString("en-IN")} L`,
-          primaryLbl: "Estimated expanded volume",
-          packVal: `${weightTon} MT`,
-          packLbl: "Total net block weight",
+          primaryVal: `${mt} MT`,
+          primaryLbl: "Total net loose cocopeat",
+          packVal: `${kg.toLocaleString("en-IN")} kg`,
+          packLbl: "Ready-to-use woven PP sacks",
           secVal: `~${traysFill.toLocaleString("en-IN")} trays`,
-          secLbl: "Approx. 98-cavity pro-trays fillable",
-          summary: `${q.toLocaleString("en-IN")} × 5 kg Low-EC Cocopeat Blocks (${weightTon} MT total, ~${litres.toLocaleString("en-IN")} L expanded yield).`
+          secLbl: "Approx. 104-cavity trays fillable",
+          summary: `${q.toLocaleString("en-IN")} × 50 kg Loose Prakruthi Cocopeat Bags (${mt} MT net total).`
         };
       }
     },
-    briquette650: {
-      label: "650 g Cocopeat Briquette",
-      unit: "bricks",
-      min: 500,
-      max: 10000,
-      step: 250,
-      defaultVal: 1000,
-      chip: "Cocopeat Blocks",
+    bag25: {
+      unit: "bags",
+      min: 20,
+      max: 1000,
+      step: 10,
+      defaultVal: 100,
+      chip: "Loose Cocopeat",
       calc(q) {
-        const kg = Math.round(q * 0.65);
-        const litres = q * 8.5;
-        const cartons = Math.ceil(q / 50);
+        const kg = q * 25;
+        const mt = (kg / 1000).toFixed(2);
+        const traysFill = Math.round(kg / 0.7);
         return {
-          primaryVal: `${Math.round(litres).toLocaleString("en-IN")} L`,
-          primaryLbl: "Estimated hydrated volume",
-          packVal: `${cartons} cartons`,
-          packLbl: "Approx. (50 bricks / carton)",
-          secVal: `${kg.toLocaleString("en-IN")} kg net`,
-          secLbl: "Total shipment net weight",
-          summary: `${q.toLocaleString("en-IN")} × 650 g Cocopeat Briquettes (${kg.toLocaleString("en-IN")} kg net, ~${cartons} cartons).`
+          primaryVal: `${mt} MT`,
+          primaryLbl: "Total net loose cocopeat",
+          packVal: `${kg.toLocaleString("en-IN")} kg`,
+          packLbl: "Ready-to-use woven PP sacks",
+          secVal: `~${traysFill.toLocaleString("en-IN")} trays`,
+          secLbl: "Approx. 104-cavity trays fillable",
+          summary: `${q.toLocaleString("en-IN")} × 25 kg Loose Prakruthi Cocopeat Bags (${mt} MT net total).`
         };
       }
     }
@@ -695,7 +726,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Wholesale Quote Form (Zero-Cost Client-Side Summary + Mailto / WhatsApp Copy)
+     Wholesale Quote Form (Zero-Cost Client-Side Summary + WhatsApp & Email)
      ------------------------------------------------------------------------ */
   document.querySelectorAll("#product-chips .choice-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -707,6 +738,7 @@
   const quoteForm = document.getElementById("quote-form");
   const formSuccess = document.getElementById("form-success");
   const summaryBox = document.getElementById("quote-summary-box");
+  const waQuoteLink = document.getElementById("wa-quote-link");
   const mailtoLink = document.getElementById("mailto-quote-link");
   const copyQuoteBtn = document.getElementById("copy-quote-btn");
   const resetFormBtn = document.getElementById("reset-form-btn");
@@ -765,7 +797,7 @@
       if (!valid) return;
 
       lastSummaryText = [
-        "Wholesale Quote Request — Shree Technologies",
+        "Wholesale Quote Request — Shree Technologies (Baramati)",
         `Name: ${name}`,
         business ? `Business / Nursery: ${business}` : null,
         `Phone / WhatsApp: ${phone}`,
@@ -777,9 +809,10 @@
         .join("\n");
 
       summaryBox.textContent = lastSummaryText;
+      const encoded = encodeURIComponent(lastSummaryText);
       const subject = encodeURIComponent(`Wholesale Quote Request — ${interest} (${city})`);
-      const body = encodeURIComponent(lastSummaryText);
-      mailtoLink.href = `mailto:sales@shreetechnologies.in?subject=${subject}&body=${body}`;
+      if (waQuoteLink) waQuoteLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      if (mailtoLink) mailtoLink.href = `mailto:sales@shreetechnologies.in?subject=${subject}&body=${encoded}`;
 
       quoteForm.style.display = "none";
       formSuccess.classList.add("visible");
@@ -797,7 +830,7 @@
   if (copyQuoteBtn) {
     copyQuoteBtn.addEventListener("click", () => {
       if (lastSummaryText) {
-        copyText(lastSummaryText, "Quote summary copied for WhatsApp");
+        copyText(lastSummaryText, "Quote summary copied");
       }
     });
   }

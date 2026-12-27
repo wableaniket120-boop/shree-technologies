@@ -1,22 +1,23 @@
-# Shree Technologies
+# Shree Technologies — Baramati
 
-Official website for **Shree Technologies** — direct manufacturer and wholesale supplier of heavy-duty nursery seedling pro-trays, washed low-EC cocopeat blocks, retail briquettes, and hydroponic grow bags.
+Official website for **Shree Technologies (Baramati, Maharashtra)** — direct manufacturer and wholesale supplier of agricultural seedling trays and **Prakruthi** decomposed loose cocopeat.
 
-Built with pure HTML, CSS, and JavaScript — **100% free to host** with zero paid backends, plugins, or subscriptions.
+Built with pure HTML, CSS, and JavaScript — **100% free to host** on GitHub Pages with zero paid backends, plugins, or subscriptions.
 
-## Features
-- Filterable product catalogue (*Seedling Trays*, *Cocopeat Blocks*, *Grow Bags & Media*) with detailed specification modals
-- Interactive specification matrix switcher (*Seedling Trays* / *Cocopeat Grades*)
-- Bulk order volume & packing estimator
-- 4-stage quality & manufacturing process walkthrough
-- Zero-cost wholesale quote builder generating ready-to-send Email (`mailto:`) and WhatsApp-copy summaries
-- Responsive desktop and mobile layouts
+## Live Website
+- **Live URL:** https://wableaniket120-boop.github.io/shree-technologies/
 
-## Quick Customization
-Update your business details in `index.html` and `script.js`:
-- **Email:** replace `sales@shreetechnologies.in`
-- **Phone / WhatsApp:** replace `+91 00000 00000`
-- **Products & specs:** edit `PRODUCTS`, `SPEC_SHEETS`, and `estConfigs` in `script.js`
+## Product Range
+- **104-Cavity Seedling Agricultural Tray**
+- **60-Cavity Square Agricultural Tray**
+- **70-Cavity Agricultural Tray**
+- **70-Cavity Sugarcane Seedling Tray**
+- **Prakruthi Loose Cocopeat (25 kg / 50 kg Woven PP Bags)** — zero bricks or compressed blocks
+- **Decomposed Loose Cocopeat (Bulk Wholesale Supply)**
 
-## Free Hosting
-Hosted on **GitHub Pages** directly from the `main` branch (`/`) at zero cost.
+## Key Features
+- Product catalogue using real uploaded tray & decomposed loose cocopeat imagery with specification modals
+- Interactive specification matrix (*Seedling Trays* / *Loose Cocopeat*)
+- Bulk order estimator calculating cavities, bundle count, and estimated 50 kg loose cocopeat bags needed
+- Direct **WhatsApp (`+91 79762 00917`)** and **Email (`mailto:`)** quote summary builder
+- Responsive desktop & mobile layout
