@@ -1,241 +1,286 @@
 /* ==========================================================================
-   Shree Technologies (Baramati) — Seedling Trays & Loose Cocopeat Controls
-   100% Free Client-Side JS · Zero Paid Backends
+   Shree Technologies (Baramati) — Upgraded Interactive Website Logic
+   100% Free Static JS · Zero Paid Backends
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const WHATSAPP_NUMBER = "917976200917";
+  const WA_NUMBER = "917972600917";
 
-  /* ------------------------------------------------------------------------
-     Real Product Data Catalogue (Matches Uploaded Photos)
-     ------------------------------------------------------------------------ */
   const PRODUCTS = {
-    tray104: {
-      eyebrow: "Seedling Trays · SKU ST-PT-104",
-      title: "104-Cavity Seedling Agricultural Tray",
-      image: "assets/tray-104.jpg",
-      imageAlt: "104-cavity black seedling agricultural tray",
+    tray42: {
+      eyebrow: "Seedling Trays · SKU ST-PT-42",
+      title: "42-Cell Seedling Tray",
+      image: "assets/tray-60-square.jpg",
+      imageAlt: "Extra-large cavity seedling tray for vine crops",
       isContain: true,
-      chipValue: "Seedling Trays",
-      packing: "Packing: 100 trays / bundle · MOQ 1,000 trays",
+      packing: "Tray Footprint: 540 × 280 mm · Bulk & Retail Supply",
       metrics: [
-        { value: "104", label: "Round cells (13×8)" },
-        { value: "UV HIPS/PP", label: "Nursery-grade sheet" },
-        { value: "Plug-Ready", label: "Smooth root ejection" }
+        { value: "42 Cells", label: "Extra-large cavities" },
+        { value: "95 cc", label: "Volume · 55 mm depth" },
+        { value: "1.40 kg", label: "Loose cocopeat / tray" }
       ],
       overview:
-        "High-density 104-cavity round pro-tray designed for uniform germination and maximum greenhouse bench output. Ideal for tomato, chilli, capsicum, cabbage, cauliflower, and brinjal seedlings.",
+        "Extra-large root plug cavities engineered for vigorous vine crops requiring rapid root spread before transplanting — watermelon, muskmelon, bitter gourd, and ridge gourd.",
       specs: [
-        ["Cavity Layout", "13 × 8 Round Matrix"],
-        ["Material", "UV-Stabilized HIPS / PP"],
-        ["Drainage", "Bottom Centre Hole"],
-        ["Recommended Media", "Loose Prakruthi Cocopeat"],
-        ["Colour", "Black"]
-      ]
+        ["Dimensions", "540 × 280 mm"],
+        ["Cell Volume", "95 cc"],
+        ["Cell Depth", "55 mm"],
+        ["Nursery Cycle", "18–22 days"],
+        ["Material", "UV-Stabilized HIPS / PP"]
+      ],
+      selectValue: "Seedling Trays - 42 Cells"
     },
     tray60: {
       eyebrow: "Seedling Trays · SKU ST-PT-60SQ",
-      title: "60-Cavity Square Agricultural Tray",
+      title: "60-Cell Square Agricultural Tray",
       image: "assets/tray-60-square.jpg",
       imageAlt: "60-cavity square agricultural seedling tray with multi-hole drainage base",
       isContain: true,
-      chipValue: "Seedling Trays",
-      packing: "Packing: 50–100 trays / bundle · MOQ 500 trays",
+      packing: "Tray Footprint: 540 × 280 mm · Real Product Photo",
       metrics: [
-        { value: "60", label: "Square cells (10×6)" },
-        { value: "Multi-Hole", label: "Aeration drainage base" },
-        { value: "Large Plug", label: "Extra media volume" }
+        { value: "60 Cells", label: "Square (10 × 6) grid" },
+        { value: "68 cc", label: "Volume · 50 mm depth" },
+        { value: "1.25 kg", label: "Loose cocopeat / tray" }
       ],
       overview:
-        "Spacious square cavities with multi-point bottom drainage prevent waterlogging and promote crisp, fibrous white root balls. Ideal for papaya, watermelon, muskmelon, gourd, and larger nursery plants.",
+        "Deep, well-aerated square cavities with multi-point drainage bases preventing waterlogging — ideal for papaya, cucumber, drumstick, and grafted saplings.",
       specs: [
-        ["Cavity Layout", "10 × 6 Square Matrix"],
+        ["Dimensions", "540 × 280 mm"],
         ["Base Design", "Centre + corner drainage holes"],
-        ["Material", "Heavy-Duty UV HIPS / PP"],
-        ["Recommended Media", "Decomposed Loose Cocopeat"],
-        ["Stacking", "Nestable anti-jam rims"]
-      ]
+        ["Cell Depth", "50 mm"],
+        ["Nursery Cycle", "22–28 days"],
+        ["Material", "UV-Stabilized HIPS / PP"]
+      ],
+      selectValue: "Seedling Trays - 60 Cells"
     },
     tray70: {
       eyebrow: "Seedling Trays · SKU ST-PT-70",
-      title: "70-Cavity Agricultural Tray",
+      title: "70-Cell Agricultural Tray",
       image: "assets/tray-70.jpg",
       imageAlt: "70-cavity staggered round agricultural seedling tray",
       isContain: true,
-      chipValue: "Seedling Trays",
-      packing: "Packing: 50–100 trays / bundle · MOQ 500 trays",
+      packing: "Tray Footprint: 540 × 280 mm · Real Product Photo",
       metrics: [
-        { value: "70", label: "Staggered round cells" },
-        { value: "Airy Canopy", label: "Honeycomb cell spacing" },
-        { value: "UV HIPS/PP", label: "Reusable nursery grade" }
+        { value: "70 Cells", label: "Staggered round layout" },
+        { value: "56 cc", label: "Volume · 48 mm depth" },
+        { value: "1.15 kg", label: "Loose cocopeat / tray" }
       ],
       overview:
-        "Staggered offset round cavities optimize sunlight exposure and airflow between young leaves, reducing fungal damping-off in cucumber, bitter gourd, ridge gourd, and flowering crops.",
+        "Balanced root volume and bench density for polyhouse bell peppers, capsicum, tomato, brinjal, gourds, and sweet corn with airy leaf spacing.",
       specs: [
-        ["Cavity Pattern", "Staggered Honeycomb Round"],
-        ["Material", "UV-Stabilized HIPS / PP"],
-        ["Root Volume", "Medium-Large Seedling Plug"],
-        ["Best Crops", "Cucurbits & marigold"],
-        ["Origin", "Baramati, Maharashtra"]
-      ]
+        ["Dimensions", "540 × 280 mm"],
+        ["Cell Pattern", "Staggered Honeycomb Round"],
+        ["Cell Depth", "48 mm"],
+        ["Nursery Cycle", "24–30 days"],
+        ["Material", "UV-Stabilized HIPS / PP"]
+      ],
+      selectValue: "Seedling Trays - 70 Cells"
     },
     tray70cane: {
       eyebrow: "Sugarcane Trays · SKU ST-PT-70SC",
-      title: "70-Cavity Sugarcane Seedling Tray",
+      title: "70-Cell Sugarcane Seedling Tray",
       image: "assets/tray-70-sugarcane.jpg",
       imageAlt: "70-cavity sugarcane seedling tray with deep vertical round cells",
       isContain: true,
-      chipValue: "Sugarcane Trays",
-      packing: "Packing: 50–100 trays / bundle · MOQ 500 trays",
+      packing: "Popular across Baramati & Pune Sugarcane Nurseries",
       metrics: [
-        { value: "70", label: "Deep cone cells" },
-        { value: "Reinforced", label: "Slotted drainage base" },
+        { value: "70 Cells", label: "Deep tapered cones" },
+        { value: "Slotted", label: "Air-pruning drainage" },
         { value: "Single-Bud", label: "Sugarcane sett sizing" }
       ],
       overview:
-        "Purpose-built deep-cell sugarcane seedling tray widely used across Baramati and Maharashtra cane belts. Holds generous loose cocopeat around single-bud setts for strong tillering and low transplant mortality.",
+        "Purpose-built deep-well sugarcane seedling tray widely used across Baramati and western Maharashtra cane belts. Holds generous loose Prakruthi Cocopeat around single-bud setts for strong tillering.",
       specs: [
         ["Application", "Single-Bud Sugarcane Setts"],
-        ["Drainage Base", "Slotted Air-Pruning Design"],
-        ["Cell Shape", "Deep Tapered Round Cup"],
+        ["Base Design", "Reinforced Slotted Drainage"],
         ["Recommended Media", "Prakruthi Loose Cocopeat"],
-        ["Durability", "Multiple crop cycles"]
-      ]
+        ["Durability", "Reusable multi-cycle sheet"],
+        ["Supply", "Baramati Wholesale Dispatch"]
+      ],
+      selectValue: "Seedling Trays - 70 Cells (Sugarcane)"
     },
-    loosebag: {
-      eyebrow: "Loose Cocopeat · SKU ST-PC-BAG",
-      title: "Prakruthi Loose Cocopeat (25 kg / 50 kg Bags)",
-      image: "assets/product-loose-bag.jpg",
-      imageAlt: "White woven wholesale sacks filled with fluffy dark-brown loose cocopeat",
-      isContain: false,
-      chipValue: "Loose Cocopeat",
-      packing: "Packing: 25 kg & 50 kg woven PP sacks · Bulk & dealer loads",
+    tray104: {
+      eyebrow: "Seedling Trays · SKU ST-PT-102 / 104",
+      title: "102 & 104-Cell Commercial Nursery Trays",
+      image: "assets/tray-104.jpg",
+      imageAlt: "104-cavity black seedling agricultural tray",
+      isContain: true,
+      packing: "Tray Footprint: 540 × 280 mm · Commercial Nursery Standard",
       metrics: [
-        { value: "25 / 50 kg", label: "Loose woven PP sacks" },
-        { value: "Zero Bricks", label: "Ready to fill directly" },
-        { value: "100% Natural", label: "Washed coir pith" }
+        { value: "102 / 104", label: "High-demand cell counts" },
+        { value: "34–36 cc", label: "Volume · 40–42 mm depth" },
+        { value: "0.90–0.95 kg", label: "Loose cocopeat / tray" }
       ],
       overview:
-        "We sell genuine loose cocopeat — not compressed bricks or blocks. Screened, soft, and packed in sturdy woven polypropylene sacks so nurseries simply open the bag and fill seedling trays immediately with zero soaking time.",
+        "Commercial nursery standards balancing high seedling count with sturdy stem girth for tomato, chilli, cabbage, cauliflower, brinjal, and broccoli.",
       specs: [
-        ["Format", "Loose Screened Coir Pith"],
-        ["Bag Options", "25 kg / 50 kg Woven PP"],
-        ["Moisture Retention", "High & evenly balanced"],
-        ["pH Range", "5.5 – 6.5 (Balanced)"],
-        ["Use", "Pro-trays, potting & polyhouse"]
-      ]
+        ["Dimensions", "540 × 280 mm"],
+        ["102-Cell Spec", "36 cc · 42 mm · 0.95 kg media"],
+        ["104-Cell Spec", "34 cc · 40 mm · 0.90 kg media"],
+        ["Nursery Cycle", "25–30 days"],
+        ["Lifting", "Manual or automated plug release"]
+      ],
+      selectValue: "Seedling Trays - 104 Cells"
+    },
+    tray126: {
+      eyebrow: "Seedling Trays · SKU ST-PT-126",
+      title: "126-Cell High-Density Seedling Tray",
+      image: "assets/tray-104.jpg",
+      imageAlt: "High-density multi-cell seedling tray",
+      isContain: true,
+      packing: "Tray Footprint: 540 × 280 mm · Maximum Bench Density",
+      metrics: [
+        { value: "126 Cells", label: "Maximum bench yield" },
+        { value: "24 cc", label: "Volume · 38 mm depth" },
+        { value: "0.80 kg", label: "Loose cocopeat / tray" }
+      ],
+      overview:
+        "High-density tray maximizing greenhouse bench capacity for small-seeded crops including marigold, onion, lettuce, and high-density chilli nurseries.",
+      specs: [
+        ["Dimensions", "540 × 280 mm"],
+        ["Cell Volume", "24 cc"],
+        ["Cell Depth", "38 mm"],
+        ["Nursery Cycle", "20–25 days"],
+        ["Material", "UV-Stabilized HIPS / PP"]
+      ],
+      selectValue: "Seedling Trays - 126 Cells"
+    },
+    loosebag: {
+      eyebrow: "Prakruthi Cocopeat · SKU ST-PC-BAG",
+      title: "Prakruthi Loose Cocopeat (25 kg / 50 kg Sacks)",
+      image: "assets/product-loose-bag.jpg",
+      imageAlt: "White woven wholesale sacks filled with loose Prakruthi cocopeat",
+      isContain: false,
+      packing: "25 kg / 50 kg Commercial Nursery Sacks · No Bricks",
+      metrics: [
+        { value: "Loose", label: "Zero bricks / no soaking" },
+        { value: "pH 5.5–6.8", label: "Balanced root uptake" },
+        { value: "< 0.5 mS/cm", label: "Low-EC washed grade" }
+      ],
+      overview:
+        "Ready-to-use screened loose cocopeat packed in durable 25 kg and 50 kg woven PP sacks. Open and fill seedling trays directly — improving aeration and rapid root establishment.",
+      specs: [
+        ["Form Factor", "Ready-to-Use Loose Cocopeat"],
+        ["pH Range", "5.5 – 6.8"],
+        ["Electrical Conductivity", "< 0.5 mS/cm (Low-EC Washed)"],
+        ["Water Retention", "Up to 8× Dry Weight"],
+        ["Packaging", "25 kg / 50 kg Nursery Sacks"]
+      ],
+      selectValue: "Prakruthi Cocopeat (Loose Cocopeat)"
     },
     decomposed: {
-      eyebrow: "Loose Cocopeat · SKU ST-PC-DEC",
-      title: "Decomposed Loose Cocopeat (Wholesale Bulk)",
+      eyebrow: "Prakruthi Cocopeat · SKU ST-PC-DEC",
+      title: "Decomposed Loose Cocopeat (Bulk Supply)",
       image: "assets/cocopeat-decomposed.jpg",
       imageAlt: "Hands lifting rich dark brown decomposed loose cocopeat",
       isContain: false,
-      chipValue: "Loose Cocopeat",
-      packing: "Packing: Loose bags or bulk trailer/FTL supply from Baramati",
+      packing: "Retail Pickups & Full-Truck Bulk Loads from Baramati",
       metrics: [
-        { value: "Decomposed", label: "Aged & root-safe media" },
-        { value: "Fine Mesh", label: "Low dust & low fibre" },
-        { value: "Bulk Supply", label: "LTL & FTL dispatch" }
+        { value: "Up to 8×", label: "Moisture holding capacity" },
+        { value: "Aged Media", label: "Naturally decomposed" },
+        { value: "Bulk / Sack", label: "Flexible order volumes" }
       ],
       overview:
-        "Naturally aged and decomposed loose cocopeat prized by commercial nurseries for healthy white root formation, smooth tray filling, and strong moisture balance without salt burn.",
+        "Clean, aged, low-dust loose coconut coir pith ideal for seed germination media, nursery & horticulture beds, soil conditioning, and polyhouse cultivation.",
       specs: [
         ["Brand", "Prakruthi Cocopeat"],
-        ["Condition", "Fully Decomposed & Loose"],
-        ["Form", "Non-compressed (No Bricks)"],
-        ["Ideal For", "Sugarcane & vegetable nurseries"],
-        ["Dispatch", "Baramati, Maharashtra"]
-      ]
+        ["Applications", "Germination, Nursery, Soil Mix"],
+        ["Form", "Non-compressed Loose Media"],
+        ["Service Area", "Baramati, Pune & Maharashtra"],
+        ["Order Type", "Retail to Full-Truck Loads"]
+      ],
+      selectValue: "Both Seedling Trays & Prakruthi Cocopeat"
     }
   };
 
-  /* ------------------------------------------------------------------------
-     Specification Matrix Data
-     ------------------------------------------------------------------------ */
   const SPEC_SHEETS = {
     trays: {
-      headers: ["Model / Cavity", "Cell Shape", "Material", "Primary Crops", "MOQ"],
+      headers: ["Cell Count", "Volume / Depth", "Cocopeat / Tray", "Ideal Crops", "Cycle"],
       rows: [
-        ["<strong>60 Cavity (Square)</strong>", "Square (10×6)", "UV HIPS / PP", "Papaya, watermelon, muskmelon", "500 trays"],
-        ["<strong>70 Cavity (Std)</strong>", "Staggered Round", "UV HIPS / PP", "Cucumber, gourds, marigold", "500 trays"],
-        ["<strong>70 Cavity (Sugarcane)</strong>", "Deep Round Cone", "UV HIPS / PP", "Single-bud sugarcane setts", "500 trays"],
-        ["<strong>104 Cavity</strong>", "Round (13×8)", "UV HIPS / PP", "Tomato, chilli, capsicum, cabbage", "1,000 trays"]
+        ["<strong>42 Cells</strong>", "95 cc · 55 mm", "1.40 kg", "Watermelon, muskmelon, gourds", "18–22 d"],
+        ["<strong>60 Cells (Sq)</strong>", "68 cc · 50 mm", "1.25 kg", "Papaya, cucumber, drumstick", "22–28 d"],
+        ["<strong>70 Cells</strong>", "56 cc · 48 mm", "1.15 kg", "Capsicum, tomato, brinjal, corn", "24–30 d"],
+        ["<strong>70 Cells (Cane)</strong>", "Deep Cone", "1.15 kg", "Single-bud sugarcane setts", "25–30 d"],
+        ["<strong>102 Cells</strong>", "36 cc · 42 mm", "0.95 kg", "Tomato, chilli, cabbage, cauliflower", "25–30 d"],
+        ["<strong>104 Cells</strong>", "34 cc · 40 mm", "0.90 kg", "Chilli, brinjal, tomato, broccoli", "25–30 d"],
+        ["<strong>126 Cells</strong>", "24 cc · 38 mm", "0.80 kg", "Marigold, onion, lettuce, chilli", "20–25 d"]
       ]
     },
     cocopeat: {
-      headers: ["Grade / Format", "Packaging", "Texture", "pH / Condition", "Best Use"],
+      headers: ["Parameter", "Specification", "Benefit for Nurseries", "Packaging"],
       rows: [
-        ["<strong>Prakruthi 50 kg Bag</strong>", "50 kg Woven PP", "Loose, Screened", "Washed · pH 5.5–6.5", "Commercial nursery tray filling"],
-        ["<strong>Prakruthi 25 kg Bag</strong>", "25 kg Woven PP", "Loose, Soft", "Washed · pH 5.5–6.5", "Retailers & small polyhouses"],
-        ["<strong>Decomposed Loose</strong>", "Bagged / Bulk", "Aged, Fine", "Low-salt, Decomposed", "Sugarcane & vegetable plugs"],
-        ["<strong>Nursery Mix Grade</strong>", "Custom Bagged", "Loose Coir Blend", "Ready to sow", "Potting & seedling beds"]
+        ["<strong>Form Factor</strong>", "Loose Cocopeat", "Open bag & fill directly (zero soaking)", "25 kg / 50 kg"],
+        ["<strong>pH Range</strong>", "5.5 – 6.8", "Balanced for smooth nutrient & root uptake", "All sacks"],
+        ["<strong>EC Level</strong>", "&lt; 0.5 mS/cm", "Low-EC washed grade prevents salt burn", "Washed lots"],
+        ["<strong>Water Retention</strong>", "Up to 8× dry wt.", "Uniform moisture across every cell", "All grades"],
+        ["<strong>Supply Format</strong>", "Retail to FTL", "Mix trays & loose sacks on one truck", "Baramati"]
       ]
     }
   };
 
-  /* ------------------------------------------------------------------------
-     Quality Process Stages
-     ------------------------------------------------------------------------ */
-  const STAGES = {
-    sourcing: {
-      eyebrow: "Stage 01 · Sourcing",
-      title: "Consistent inputs produce consistent germination.",
-      description:
-        "For pro-trays, we use UV-stabilized HIPS and polypropylene sheets formulated to resist cracking under polyhouse heat and repeated washing. For Prakruthi Cocopeat, we source mature coconut husk pith free from foreign debris and excess sand.",
-      checks: [
-        "Sheet gauge & UV additive verification",
-        "Sand & fibre impurity screening",
-        "Even particle size for root aeration"
-      ],
-      standard: "Nursery Grade A"
+  const STEPS = [
+    {
+      num: "01",
+      title: "Select the Appropriate Seedling Tray",
+      desc: "Choose from 42, 60, 70 (or 70 Sugarcane), 102, 104, or 126 cell trays based on your crop root volume and nursery bench space.",
+      image: "assets/tray-104.jpg",
+      alt: "104-cavity black seedling tray"
     },
-    decomp: {
-      eyebrow: "Stage 02 · Wash & Decompose",
-      title: "Naturally decomposed & washed for gentle root growth.",
-      description:
-        "Fresh raw coir contains harsh tannins and salts that inhibit tender sprouts. Our Prakruthi Cocopeat is aged, washed, and decomposed so seedlings establish strong white roots without burning or wilting.",
-      checks: [
-        "Freshwater washing to reduce excess salts",
-        "Natural decomposition for dark, rich texture",
-        "Balanced pH for faster germination"
-      ],
-      standard: "Root-Safe Loose Media"
+    {
+      num: "02",
+      title: "Fill the Cells with Loose Cocopeat",
+      desc: "Open Prakruthi Loose Cocopeat sacks and fill each tray cell evenly without over-compacting so roots keep full oxygen flow.",
+      image: "assets/cocopeat-burlap.jpg",
+      alt: "Rich loose Prakruthi cocopeat beside metal scoop and sack"
     },
-    bagging: {
-      eyebrow: "Stage 03 · Screen & Bagging",
-      title: "Zero bricks — screened fluffy and packed ready to use.",
-      description:
-        "Unlike compressed brick suppliers, Shree Technologies delivers loose cocopeat directly into durable 25 kg and 50 kg woven PP sacks. Open the bag at your nursery table and fill trays right away with zero soaking labour.",
-      checks: [
-        "Fine rotary screening for uniform filling",
-        "Consistent loose moisture check",
-        "Stitched 25 kg / 50 kg woven PP bags"
-      ],
-      standard: "Ready-to-Fill Bags"
+    {
+      num: "03",
+      title: "Sow the Seeds",
+      desc: "Place one seed (or single-bud sugarcane sett) per cell at the recommended depth and cover lightly with screened loose cocopeat.",
+      image: "assets/product-loose-scoop.jpg",
+      alt: "Wooden scoop with fine screened loose cocopeat"
     },
-    dispatch: {
-      eyebrow: "Stage 04 · QC & Dispatch",
-      title: "Strapped bundles and bulk loads straight from Baramati.",
-      description:
-        "Tray bundles are counted and strapped cleanly against transit cracking, and loose cocopeat bags are weighed prior to loading. Combine tray cavity sizes and cocopeat bags on a single vehicle for efficient freight.",
-      checks: [
-        "Bundle count & bag weight verification",
-        "Mixed tray + loose cocopeat loading",
-        "Direct FTL / LTL dispatch from Baramati"
-      ],
-      standard: "Pan-India Supply"
+    {
+      num: "04",
+      title: "Maintain Suitable Moisture",
+      desc: "Water gently with a fine rose can or overhead misting system so the moisture-retentive cocopeat stays uniformly damp.",
+      image: "assets/step-germination.jpg",
+      alt: "Young seedlings emerging in damp loose cocopeat tray cells"
+    },
+    {
+      num: "05",
+      title: "Watch Healthy Seedlings Grow",
+      desc: "Uniform cell aeration encourages strong white root plugs, sturdy stems, and even canopy height across greenhouse benches.",
+      image: "assets/hero-nursery.jpg",
+      alt: "Healthy nursery rows growing uniformly inside polyhouse"
+    },
+    {
+      num: "06",
+      title: "Transplant Seedlings When Ready",
+      desc: "Lift intact cocopeat root plugs cleanly from the tray cells for low-shock field or polyhouse transplanting and faster establishment.",
+      image: "assets/step-transplant.jpg",
+      alt: "Farmer lifting intact white-root seedling plug in field"
     }
-  };
+  ];
+
+  const GALLERY = [
+    { src: "assets/hero-nursery.jpg", title: "Polyhouse Nursery Rows", cat: "Protected Cultivation", detail: "Structured shade-net nursery rows optimized for Maharashtra commercial growers." },
+    { src: "assets/cocopeat-burlap.jpg", title: "Prakruthi Loose Cocopeat", cat: "Growing Media", detail: "Pre-screened, low-EC loose cocopeat ready for direct tray filling — zero bricks." },
+    { src: "assets/step-germination.jpg", title: "Uniform Seed Germination", cat: "Germination Stage", detail: "Balanced moisture holding across every cell drives even cotyledon emergence." },
+    { src: "assets/step-transplant.jpg", title: "Intact White Root Plugs", cat: "Field Transplanting", detail: "Firm cocopeat plugs lift cleanly from trays, minimizing transplant shock." },
+    { src: "assets/product-loose-bag.jpg", title: "25 / 50 kg Wholesale Sacks", cat: "Bulk Packaging", detail: "Durable woven PP bags filled with loose, soft, ready-to-sow Prakruthi Cocopeat." },
+    { src: "assets/cocopeat-decomposed.jpg", title: "Decomposed Coir Texture", cat: "Nursery Grade", detail: "Naturally aged, low-dust decomposed loose cocopeat ideal for sugarcane & vegetables." }
+  ];
+
+  const CALC_KG = { 42: 1.4, 60: 1.25, 70: 1.15, 102: 0.95, 104: 0.9, 126: 0.8 };
 
   /* ------------------------------------------------------------------------
      Helpers
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
-
   function showToast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
@@ -244,67 +289,12 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  async function copyText(text, label) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        temp.style.position = "fixed";
-        temp.style.opacity = "0";
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
-      showToast(label || "Copied to clipboard");
-      return true;
-    } catch (_err) {
-      showToast("Select and copy manually");
-      return false;
-    }
-  }
-
-  function selectChip(val) {
-    document.querySelectorAll("#product-chips .choice-chip").forEach((chip) => {
-      chip.classList.toggle("selected", chip.dataset.value === val);
-    });
-  }
-
-  function jumpToQuote(chipValue, prefillMessage) {
-    if (chipValue) selectChip(chipValue);
-    if (prefillMessage) {
-      const msgBox = document.getElementById("input-message");
-      if (msgBox) msgBox.value = prefillMessage;
-    }
-    const formSuccess = document.getElementById("form-success");
-    const quoteForm = document.getElementById("quote-form");
-    if (formSuccess && quoteForm) {
-      formSuccess.classList.remove("visible");
-      quoteForm.style.display = "";
-    }
-    const contact = document.getElementById("contact");
-    if (contact) {
-      contact.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => {
-        const nameEl = document.getElementById("input-name");
-        if (nameEl) nameEl.focus({ preventScroll: true });
-      }, 500);
-    }
-  }
-
   /* ------------------------------------------------------------------------
      Sticky Header & Active Nav Link
      ------------------------------------------------------------------------ */
   const header = document.getElementById("site-header");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = navLinks
-    .map((l) => {
-      const href = l.getAttribute("href");
-      return href && href.startsWith("#") ? document.querySelector(href) : null;
-    })
-    .filter(Boolean);
+  const sections = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
 
   function updateHeader() {
     if (!header) return;
@@ -314,17 +304,12 @@
     sections.forEach((sec) => {
       if (sec.offsetTop <= pos) activeId = `#${sec.id}`;
     });
-    navLinks.forEach((l) => {
-      l.classList.toggle("active", l.getAttribute("href") === activeId);
-    });
+    navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === activeId));
   }
-
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 
-  /* ------------------------------------------------------------------------
-     Mobile Navigation Drawer
-     ------------------------------------------------------------------------ */
+  /* Mobile Drawer */
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
   const drawerCloseBtn = document.getElementById("drawer-close-btn");
@@ -337,84 +322,58 @@
     mobileMenuBtn.setAttribute("aria-expanded", String(open));
     document.body.classList.toggle("menu-open", open);
   }
-
   if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", () => setDrawerOpen(true));
   if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", () => setDrawerOpen(false));
   if (drawerBackdrop) drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
   document.querySelectorAll(".drawer-link").forEach((l) => l.addEventListener("click", () => setDrawerOpen(false)));
 
   /* ------------------------------------------------------------------------
-     Product Filters & Quick Jump
+     Product Filters & Spec Modal
      ------------------------------------------------------------------------ */
-  const prodFilterBtns = document.querySelectorAll("#products .filter-btn");
+  const filterBtns = document.querySelectorAll("#products .filter-btn");
   const productCards = document.querySelectorAll(".product-card");
 
-  function applyProductFilter(filter) {
-    prodFilterBtns.forEach((btn) => {
-      const active = btn.dataset.filter === filter;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-    productCards.forEach((card) => {
-      const show = filter === "all" || card.dataset.category === filter;
-      card.classList.toggle("hidden-item", !show);
-    });
-  }
-
-  prodFilterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => applyProductFilter(btn.dataset.filter));
-  });
-
-  document.querySelectorAll("[data-jump-filter]").forEach((link) => {
-    link.addEventListener("click", () => {
-      applyProductFilter(link.dataset.jumpFilter);
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      productCards.forEach((card) => card.classList.toggle("hidden-item", f !== "all" && card.dataset.category !== f));
     });
   });
 
-  /* ------------------------------------------------------------------------
-     Product Specification Modal
-     ------------------------------------------------------------------------ */
   const modal = document.getElementById("product-modal");
   const modalHeroWrap = document.getElementById("modal-hero-wrap");
   const modalCloseBtn = document.getElementById("modal-close-btn");
-  const modalCtaBtn = document.getElementById("modal-cta-btn");
-  let activeModalProduct = PRODUCTS.tray104;
   let lastFocus = null;
 
   function openProductModal(id) {
     const data = PRODUCTS[id];
     if (!data || !modal) return;
     lastFocus = document.activeElement;
-    activeModalProduct = data;
-
     const img = document.getElementById("modal-img");
     img.src = data.image;
     img.alt = data.imageAlt;
-
     if (modalHeroWrap) {
-      modalHeroWrap.style.backgroundColor = data.isContain ? "#FFFFFF" : "var(--bg-subtle)";
+      modalHeroWrap.style.backgroundColor = data.isContain ? "#FFFFFF" : "var(--surface-low)";
       img.style.objectFit = data.isContain ? "contain" : "cover";
       img.style.padding = data.isContain ? "0.75rem" : "0";
     }
-
     document.getElementById("modal-eyebrow").textContent = data.eyebrow;
     document.getElementById("modal-title").textContent = data.title;
     document.getElementById("modal-overview").textContent = data.overview;
     document.getElementById("modal-packing").textContent = data.packing;
-
     document.getElementById("modal-metrics").innerHTML = data.metrics
-      .map(
-        (m) => `
-        <div>
-          <div class="modal-metric-val">${m.value}</div>
-          <div class="modal-metric-lbl">${m.label}</div>
-        </div>`
-      )
+      .map((m) => `<div><div class="modal-metric-val">${m.value}</div><div class="modal-metric-lbl">${m.label}</div></div>`)
       .join("");
-
     document.getElementById("modal-spec-list").innerHTML = data.specs
       .map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`)
       .join("");
+    const waMsg = encodeURIComponent(`Hello Shree Technologies, please share wholesale rates for ${data.title}.`);
+    document.getElementById("modal-wa-btn").href = `https://wa.me/${WA_NUMBER}?text=${waMsg}`;
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
@@ -433,435 +392,246 @@
   productCards.forEach((card) => {
     card.addEventListener("click", () => openProductModal(card.dataset.productId));
     card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openProductModal(card.dataset.productId);
-      }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProductModal(card.dataset.productId); }
+    });
+  });
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProductModal);
+  if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeProductModal(); });
+
+  /* ------------------------------------------------------------------------
+     Specification Matrix Switcher & Smart Calculator
+     ------------------------------------------------------------------------ */
+  const specThead = document.getElementById("spec-thead");
+  const specTbody = document.getElementById("spec-tbody");
+
+  function renderSpecSheet(key) {
+    const sheet = SPEC_SHEETS[key];
+    if (!sheet || !specThead || !specTbody) return;
+    specThead.innerHTML = `<tr>${sheet.headers.map((h) => `<th>${h}</th>`).join("")}</tr>`;
+    specTbody.innerHTML = sheet.rows
+      .map((row) => `<tr>${row.map((c, i) => `<td${i === 1 || i === 2 ? ' class="mono"' : ""}>${c}</td>`).join("")}</tr>`)
+      .join("");
+  }
+  renderSpecSheet("trays");
+
+  document.querySelectorAll("[data-spec-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-spec-tab]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      renderSpecSheet(btn.dataset.specTab);
     });
   });
 
-  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProductModal);
-  if (modal) {
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeProductModal();
+  const calcTrayEl = document.getElementById("calc-tray");
+  const calcQtyEl = document.getElementById("calc-qty");
+  const calcBtn = document.getElementById("calc-enquiry-btn");
+  let latestCalc = null;
+
+  function updateCalc() {
+    if (!calcTrayEl || !calcQtyEl) return;
+    const cells = Number(calcTrayEl.value);
+    const qty = Number(calcQtyEl.value);
+    const kgPerTray = CALC_KG[cells] || 0.9;
+    const totalPlants = cells * qty;
+    const totalKg = Math.round(qty * kgPerTray);
+    const bags50 = Math.ceil(totalKg / 50);
+    const bags25 = Math.ceil(totalKg / 25);
+    latestCalc = { cells, qty, totalKg, bags50, bags25 };
+
+    document.getElementById("calc-qty-out").textContent = `${qty.toLocaleString("en-IN")} trays`;
+    document.getElementById("calc-plants").textContent = totalPlants.toLocaleString("en-IN");
+    document.getElementById("calc-kg").textContent = `${totalKg.toLocaleString("en-IN")} kg`;
+    document.getElementById("calc-bags").textContent = `${bags50} × 50 kg sacks`;
+    document.getElementById("calc-bags-alt").textContent = `Or ${bags25} × 25 kg Prakruthi loose cocopeat bags`;
+  }
+  if (calcTrayEl && calcQtyEl) {
+    calcTrayEl.addEventListener("change", updateCalc);
+    calcQtyEl.addEventListener("input", updateCalc);
+    updateCalc();
+  }
+  if (calcBtn) {
+    calcBtn.addEventListener("click", () => {
+      if (!latestCalc) return;
+      document.getElementById("input-product").value = "Both Seedling Trays & Prakruthi Cocopeat";
+      document.getElementById("input-message").value = `${latestCalc.qty.toLocaleString("en-IN")} × ${latestCalc.cells}-Cell Seedling Trays + ~${latestCalc.bags50} × 50 kg Prakruthi loose cocopeat sacks (~${latestCalc.totalKg.toLocaleString("en-IN")} kg). Please share rates.`;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      showToast("Estimate added to enquiry form");
     });
   }
-  if (modalCtaBtn) {
-    modalCtaBtn.addEventListener("click", () => {
-      const p = activeModalProduct;
-      closeProductModal();
-      jumpToQuote(p.chipValue, `Interested in wholesale rate for ${p.title}. Quantity needed: `);
+
+  /* ------------------------------------------------------------------------
+     6-Step Interactive How It Works
+     ------------------------------------------------------------------------ */
+  const stepsListEl = document.getElementById("steps-list");
+  if (stepsListEl) {
+    stepsListEl.innerHTML = STEPS.map(
+      (s, i) => `
+      <div class="step-row${i === 0 ? " active" : ""}" data-step-idx="${i}">
+        <button type="button" class="step-trigger" aria-expanded="${i === 0}">
+          <span class="step-num">${s.num}</span>
+          <span class="step-title">${s.title}</span>
+          <span class="step-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </button>
+        <div class="step-body">${s.desc}</div>
+      </div>`
+    ).join("");
+
+    stepsListEl.querySelectorAll(".step-row").forEach((row) => {
+      row.querySelector(".step-trigger").addEventListener("click", () => {
+        const idx = Number(row.dataset.stepIdx);
+        const s = STEPS[idx];
+        stepsListEl.querySelectorAll(".step-row").forEach((r, j) => {
+          const on = j === idx;
+          r.classList.toggle("active", on);
+          r.querySelector(".step-trigger").setAttribute("aria-expanded", String(on));
+        });
+        const img = document.getElementById("step-visual-img");
+        img.src = s.image;
+        img.alt = s.alt;
+        document.getElementById("step-visual-kicker").textContent = `Step ${s.num} of 06`;
+        document.getElementById("step-visual-title").textContent = s.title;
+        document.getElementById("step-visual-desc").textContent = s.desc;
+      });
     });
   }
+
+  /* ------------------------------------------------------------------------
+     Gallery Grid + Lightbox
+     ------------------------------------------------------------------------ */
+  const galleryGrid = document.getElementById("gallery-grid");
+  const lightbox = document.getElementById("lightbox-modal");
+  const lbCloseBtn = document.getElementById("lb-close-btn");
+
+  if (galleryGrid) {
+    galleryGrid.innerHTML = GALLERY.map(
+      (g, i) => `
+      <button type="button" class="gallery-card" data-lb="${i}" aria-label="Enlarge photo: ${g.title}">
+        <div class="gallery-img-wrap">
+          <img src="${g.src}" alt="${g.title}" width="800" height="600" loading="lazy" />
+        </div>
+        <div class="gallery-caption">
+          <strong>${g.title}</strong>
+          <span>${g.cat}</span>
+        </div>
+      </button>`
+    ).join("");
+
+    galleryGrid.querySelectorAll("[data-lb]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const g = GALLERY[Number(card.dataset.lb)];
+        document.getElementById("lb-img").src = g.src;
+        document.getElementById("lb-img").alt = g.title;
+        document.getElementById("lb-title").textContent = g.title;
+        document.getElementById("lb-detail").textContent = g.detail;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        if (lbCloseBtn) lbCloseBtn.focus();
+      });
+    });
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+  if (lbCloseBtn) lbCloseBtn.addEventListener("click", closeLightbox);
+  if (lightbox) lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (modal && modal.classList.contains("open")) closeProductModal();
+      if (lightbox && lightbox.classList.contains("open")) closeLightbox();
       if (mobileDrawer && mobileDrawer.classList.contains("open")) setDrawerOpen(false);
     }
   });
 
   /* ------------------------------------------------------------------------
-     Specification Sheet Switcher
+     Bulk Enquiry Form (Zero-Cost WhatsApp Builder)
      ------------------------------------------------------------------------ */
-  const specTabs = document.querySelectorAll("[data-spec-tab]");
-  const specThead = document.getElementById("spec-thead");
-  const specTbody = document.getElementById("spec-tbody");
-
-  specTabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.dataset.specTab;
-      const sheet = SPEC_SHEETS[key];
-      if (!sheet || !specThead || !specTbody) return;
-
-      specTabs.forEach((t) => {
-        const active = t === btn;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-
-      specThead.innerHTML = `<tr>${sheet.headers.map((h) => `<th>${h}</th>`).join("")}</tr>`;
-      specTbody.innerHTML = sheet.rows
-        .map(
-          (row) =>
-            `<tr>${row
-              .map((cell, idx) => `<td${idx === 1 || idx === 4 ? ' class="mono-num"' : ""}>${cell}</td>`)
-              .join("")}</tr>`
-        )
-        .join("");
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     Interactive Bulk Requirement Estimator (Trays & Loose Cocopeat Bags)
-     ------------------------------------------------------------------------ */
-  const estConfigs = {
-    tray104: {
-      unit: "trays",
-      min: 500,
-      max: 10000,
-      step: 100,
-      defaultVal: 1000,
-      chip: "Seedling Trays",
-      calc(q) {
-        const cavities = q * 104;
-        const bundles = Math.ceil(q / 100);
-        const bags50 = Math.ceil((q * 0.7) / 50);
-        return {
-          primaryVal: cavities.toLocaleString("en-IN"),
-          primaryLbl: "Total seedling cavities",
-          packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
-          packLbl: "Approx. (100 trays / bundle)",
-          secVal: `~${bags50} bags (50 kg)`,
-          secLbl: "Estimated loose cocopeat needed to fill trays",
-          summary: `${q.toLocaleString("en-IN")} × 104-Cavity Seedling Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
-        };
-      }
-    },
-    tray70cane: {
-      unit: "trays",
-      min: 500,
-      max: 10000,
-      step: 100,
-      defaultVal: 1000,
-      chip: "Sugarcane Trays",
-      calc(q) {
-        const cavities = q * 70;
-        const bundles = Math.ceil(q / 50);
-        const bags50 = Math.ceil((q * 1.1) / 50);
-        return {
-          primaryVal: cavities.toLocaleString("en-IN"),
-          primaryLbl: "Total sugarcane sett cavities",
-          packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
-          packLbl: "Approx. (50 trays / bundle)",
-          secVal: `~${bags50} bags (50 kg)`,
-          secLbl: "Estimated loose cocopeat needed to fill trays",
-          summary: `${q.toLocaleString("en-IN")} × 70-Cavity Sugarcane Seedling Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
-        };
-      }
-    },
-    tray70: {
-      unit: "trays",
-      min: 500,
-      max: 10000,
-      step: 100,
-      defaultVal: 500,
-      chip: "Seedling Trays",
-      calc(q) {
-        const cavities = q * 70;
-        const bundles = Math.ceil(q / 50);
-        const bags50 = Math.ceil((q * 0.9) / 50);
-        return {
-          primaryVal: cavities.toLocaleString("en-IN"),
-          primaryLbl: "Total seedling cavities",
-          packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
-          packLbl: "Approx. (50 trays / bundle)",
-          secVal: `~${bags50} bags (50 kg)`,
-          secLbl: "Estimated loose cocopeat needed to fill trays",
-          summary: `${q.toLocaleString("en-IN")} × 70-Cavity Agricultural Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
-        };
-      }
-    },
-    tray60: {
-      unit: "trays",
-      min: 500,
-      max: 8000,
-      step: 100,
-      defaultVal: 500,
-      chip: "Seedling Trays",
-      calc(q) {
-        const cavities = q * 60;
-        const bundles = Math.ceil(q / 50);
-        const bags50 = Math.ceil((q * 1.2) / 50);
-        return {
-          primaryVal: cavities.toLocaleString("en-IN"),
-          primaryLbl: "Total square cavities",
-          packVal: `${bundles} bundle${bundles === 1 ? "" : "s"}`,
-          packLbl: "Approx. (50 trays / bundle)",
-          secVal: `~${bags50} bags (50 kg)`,
-          secLbl: "Estimated loose cocopeat needed to fill trays",
-          summary: `${q.toLocaleString("en-IN")} × 60-Cavity Square Trays (~${bundles} bundles). Optional loose cocopeat: ~${bags50} × 50 kg bags.`
-        };
-      }
-    },
-    bag50: {
-      unit: "bags",
-      min: 20,
-      max: 1000,
-      step: 10,
-      defaultVal: 100,
-      chip: "Loose Cocopeat",
-      calc(q) {
-        const kg = q * 50;
-        const mt = (kg / 1000).toFixed(2);
-        const traysFill = Math.round(kg / 0.7);
-        return {
-          primaryVal: `${mt} MT`,
-          primaryLbl: "Total net loose cocopeat",
-          packVal: `${kg.toLocaleString("en-IN")} kg`,
-          packLbl: "Ready-to-use woven PP sacks",
-          secVal: `~${traysFill.toLocaleString("en-IN")} trays`,
-          secLbl: "Approx. 104-cavity trays fillable",
-          summary: `${q.toLocaleString("en-IN")} × 50 kg Loose Prakruthi Cocopeat Bags (${mt} MT net total).`
-        };
-      }
-    },
-    bag25: {
-      unit: "bags",
-      min: 20,
-      max: 1000,
-      step: 10,
-      defaultVal: 100,
-      chip: "Loose Cocopeat",
-      calc(q) {
-        const kg = q * 25;
-        const mt = (kg / 1000).toFixed(2);
-        const traysFill = Math.round(kg / 0.7);
-        return {
-          primaryVal: `${mt} MT`,
-          primaryLbl: "Total net loose cocopeat",
-          packVal: `${kg.toLocaleString("en-IN")} kg`,
-          packLbl: "Ready-to-use woven PP sacks",
-          secVal: `~${traysFill.toLocaleString("en-IN")} trays`,
-          secLbl: "Approx. 104-cavity trays fillable",
-          summary: `${q.toLocaleString("en-IN")} × 25 kg Loose Prakruthi Cocopeat Bags (${mt} MT net total).`
-        };
-      }
-    }
-  };
-
-  const estProductEl = document.getElementById("est-product");
-  const estQtyEl = document.getElementById("est-qty");
-  const estQuoteBtn = document.getElementById("est-quote-btn");
-  let latestEstimate = null;
-
-  function updateEstimator() {
-    if (!estProductEl || !estQtyEl) return;
-    const cfg = estConfigs[estProductEl.value];
-    if (!cfg) return;
-    const q = Number(estQtyEl.value);
-    const out = cfg.calc(q);
-    latestEstimate = { cfg, out };
-
-    document.getElementById("est-qty-display").textContent = `${q.toLocaleString("en-IN")} ${cfg.unit}`;
-    document.getElementById("est-primary-val").textContent = out.primaryVal;
-    document.getElementById("est-primary-lbl").textContent = out.primaryLbl;
-    document.getElementById("est-pack-val").textContent = out.packVal;
-    document.getElementById("est-pack-lbl").textContent = out.packLbl;
-    document.getElementById("est-secondary-val").textContent = out.secVal;
-    document.getElementById("est-secondary-lbl").textContent = out.secLbl;
-  }
-
-  if (estProductEl && estQtyEl) {
-    estProductEl.addEventListener("change", () => {
-      const cfg = estConfigs[estProductEl.value];
-      estQtyEl.min = cfg.min;
-      estQtyEl.max = cfg.max;
-      estQtyEl.step = cfg.step;
-      estQtyEl.value = cfg.defaultVal;
-      updateEstimator();
-    });
-    estQtyEl.addEventListener("input", updateEstimator);
-    updateEstimator();
-  }
-
-  if (estQuoteBtn) {
-    estQuoteBtn.addEventListener("click", () => {
-      if (!latestEstimate) return;
-      jumpToQuote(latestEstimate.cfg.chip, latestEstimate.out.summary);
-      showToast("Estimate added to quote form");
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Quality Process Stepper
-     ------------------------------------------------------------------------ */
-  const phaseTabs = document.querySelectorAll(".process-tab");
-  const processPanel = document.getElementById("process-detail-panel");
-
-  phaseTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const key = tab.dataset.phase;
-      const data = STAGES[key];
-      if (!data || !processPanel) return;
-
-      phaseTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-
-      processPanel.classList.add("switching");
-      setTimeout(() => {
-        processPanel.setAttribute("aria-labelledby", `phase-tab-${key}`);
-        document.getElementById("phase-eyebrow").textContent = data.eyebrow;
-        document.getElementById("phase-title").textContent = data.title;
-        document.getElementById("phase-desc").textContent = data.description;
-        document.getElementById("phase-standard").textContent = data.standard;
-        document.getElementById("phase-checks").innerHTML = data.checks
-          .map((c, i) => `<li><span class="mono-num">0${i + 1}</span> ${c}</li>`)
-          .join("");
-        processPanel.classList.remove("switching");
-      }, 110);
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     Copy Sales Email Button
-     ------------------------------------------------------------------------ */
-  const copyEmailBtn = document.getElementById("copy-email-btn");
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", async () => {
-      const email = copyEmailBtn.dataset.copy || "sales@shreetechnologies.in";
-      const ok = await copyText(email, `Copied ${email}`);
-      if (ok) {
-        copyEmailBtn.textContent = "Copied";
-        copyEmailBtn.classList.add("copied");
-        setTimeout(() => {
-          copyEmailBtn.textContent = "Copy";
-          copyEmailBtn.classList.remove("copied");
-        }, 2000);
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Wholesale Quote Form (Zero-Cost Client-Side Summary + WhatsApp & Email)
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll("#product-chips .choice-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll("#product-chips .choice-chip").forEach((c) => c.classList.remove("selected"));
-      chip.classList.add("selected");
-    });
-  });
-
-  const quoteForm = document.getElementById("quote-form");
+  const enquiryForm = document.getElementById("enquiry-form");
   const formSuccess = document.getElementById("form-success");
   const summaryBox = document.getElementById("quote-summary-box");
-  const waQuoteLink = document.getElementById("wa-quote-link");
-  const mailtoLink = document.getElementById("mailto-quote-link");
-  const copyQuoteBtn = document.getElementById("copy-quote-btn");
-  const resetFormBtn = document.getElementById("reset-form-btn");
-  let lastSummaryText = "";
+  const waEnquiryLink = document.getElementById("wa-enquiry-link");
+  const copyEnquiryBtn = document.getElementById("copy-enquiry-btn");
+  const resetEnquiryBtn = document.getElementById("reset-enquiry-btn");
+  let lastSummary = "";
 
-  function setErr(inputId, errId, msg) {
-    const input = document.getElementById(inputId);
+  function setErr(id, errId, msg) {
+    const el = document.getElementById(id);
     const err = document.getElementById(errId);
-    if (input) {
-      input.classList.toggle("invalid", Boolean(msg));
-      input.setAttribute("aria-invalid", String(Boolean(msg)));
-    }
+    if (el) { el.classList.toggle("invalid", Boolean(msg)); el.setAttribute("aria-invalid", String(Boolean(msg))); }
     if (err) err.textContent = msg || "";
   }
 
-  if (quoteForm) {
-    quoteForm.addEventListener("submit", (e) => {
+  if (enquiryForm) {
+    enquiryForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("input-name").value.trim();
       const phone = document.getElementById("input-phone").value.trim();
-      const business = document.getElementById("input-business").value.trim();
       const city = document.getElementById("input-city").value.trim();
-      const message = document.getElementById("input-message").value.trim();
-      const selectedChip = document.querySelector("#product-chips .choice-chip.selected");
-      const interest = selectedChip ? selectedChip.dataset.value : "Seedling Trays";
+      const prod = document.getElementById("input-product").value;
+      const msg = document.getElementById("input-message").value.trim();
 
-      let valid = true;
-      if (name.length < 2) {
-        setErr("input-name", "err-name", "Please enter your name.");
-        valid = false;
-      } else {
-        setErr("input-name", "err-name", "");
-      }
+      let ok = true;
+      if (name.length < 2) { setErr("input-name", "err-name", "Please enter your name."); ok = false; } else setErr("input-name", "err-name", "");
+      if (phone.replace(/\D/g, "").length < 8) { setErr("input-phone", "err-phone", "Please enter a valid phone/WhatsApp number."); ok = false; } else setErr("input-phone", "err-phone", "");
+      if (city.length < 2) { setErr("input-city", "err-city", "Please enter your village or city."); ok = false; } else setErr("input-city", "err-city", "");
+      if (msg.length < 6) { setErr("input-message", "err-message", "Please share approximate quantity needed."); ok = false; } else setErr("input-message", "err-message", "");
+      if (!ok) return;
 
-      if (phone.replace(/\D/g, "").length < 8) {
-        setErr("input-phone", "err-phone", "Please enter a valid phone or WhatsApp number.");
-        valid = false;
-      } else {
-        setErr("input-phone", "err-phone", "");
-      }
-
-      if (city.length < 2) {
-        setErr("input-city", "err-city", "Please enter your delivery city & state.");
-        valid = false;
-      } else {
-        setErr("input-city", "err-city", "");
-      }
-
-      if (message.length < 8) {
-        setErr("input-message", "err-message", "Please share approximate quantity or requirements.");
-        valid = false;
-      } else {
-        setErr("input-message", "err-message", "");
-      }
-
-      if (!valid) return;
-
-      lastSummaryText = [
-        "Wholesale Quote Request — Shree Technologies (Baramati)",
+      lastSummary = [
+        "Bulk Order Enquiry — Shree Technologies (Baramati)",
         `Name: ${name}`,
-        business ? `Business / Nursery: ${business}` : null,
         `Phone / WhatsApp: ${phone}`,
-        `Delivery Location: ${city}`,
-        `Category: ${interest}`,
-        `Requirement: ${message}`
-      ]
-        .filter(Boolean)
-        .join("\n");
+        `Location: ${city}`,
+        `Product: ${prod}`,
+        `Requirement: ${msg}`
+      ].join("\n");
 
-      summaryBox.textContent = lastSummaryText;
-      const encoded = encodeURIComponent(lastSummaryText);
-      const subject = encodeURIComponent(`Wholesale Quote Request — ${interest} (${city})`);
-      if (waQuoteLink) waQuoteLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
-      if (mailtoLink) mailtoLink.href = `mailto:sales@shreetechnologies.in?subject=${subject}&body=${encoded}`;
-
-      quoteForm.style.display = "none";
+      summaryBox.textContent = lastSummary;
+      waEnquiryLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lastSummary)}`;
+      enquiryForm.style.display = "none";
       formSuccess.classList.add("visible");
-      showToast("Wholesale quote summary ready");
-    });
-
-    ["input-name", "input-phone", "input-city", "input-message"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener("input", () => setErr(id, id.replace("input-", "err-"), ""));
-      }
+      showToast("Enquiry summary ready");
     });
   }
 
-  if (copyQuoteBtn) {
-    copyQuoteBtn.addEventListener("click", () => {
-      if (lastSummaryText) {
-        copyText(lastSummaryText, "Quote summary copied");
+  if (copyEnquiryBtn) {
+    copyEnquiryBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+      } catch (_e) {
+        const t = document.createElement("textarea"); t.value = lastSummary; document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t);
       }
+      showToast("Enquiry copied");
     });
   }
 
-  if (resetFormBtn && quoteForm && formSuccess) {
-    resetFormBtn.addEventListener("click", () => {
-      quoteForm.reset();
-      selectChip("Seedling Trays");
+  if (resetEnquiryBtn) {
+    resetEnquiryBtn.addEventListener("click", () => {
+      enquiryForm.reset();
       formSuccess.classList.remove("visible");
-      quoteForm.style.display = "";
+      enquiryForm.style.display = "";
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Scroll Reveal Observer
-     ------------------------------------------------------------------------ */
-  const revealEls = document.querySelectorAll(".reveal");
+  /* Scroll Reveal */
+  const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } }),
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
-    revealEls.forEach((el) => observer.observe(el));
+    reveals.forEach((el) => io.observe(el));
   } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
+    reveals.forEach((el) => el.classList.add("is-visible"));
   }
 })();

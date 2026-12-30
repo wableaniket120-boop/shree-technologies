@@ -1,5 +1,5 @@
 /* Shree Technologies Wholesale App — Offline Service Worker */
-const CACHE_NAME = "shree-app-v2";
+const CACHE_NAME = "shree-app-v3";
 const PRECACHE = [
   "./",
   "./index.html",

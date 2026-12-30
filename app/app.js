@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const WA_NUMBER = "917976200917";
+  const WA_NUMBER = "917972600917";
   const STORAGE_CART = "shree_app_cart_v1";
   const STORAGE_ORDERS = "shree_app_orders_v1";
   const STORAGE_BUYER = "shree_app_buyer_v1";
